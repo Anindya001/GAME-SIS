@@ -1,4 +1,7 @@
 """Independent exact normal-operation reward with simultaneous imperfect test resets."""
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path[:0] = [str(_Path(__file__).resolve().parents[1] / _d) for _d in ("decision", "dependability")]  # run directly
 from pathlib import Path
 from functools import lru_cache
 import numpy as np

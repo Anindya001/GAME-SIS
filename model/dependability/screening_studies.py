@@ -1,4 +1,7 @@
 """Full bounded-menu planning with imperfect test returns, a CCF floor and an LCO gate."""
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path[:0] = [str(_Path(__file__).resolve().parents[1] / _d) for _d in ("decision", "dependability")]  # run directly
 import numpy as np
 import pandas as pd
 from pathlib import Path

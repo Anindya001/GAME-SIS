@@ -80,15 +80,16 @@ Each option can also be given on its own:
 
 When `--coupled-bands` and `--wide-bands` are given together, the convergence study uses the regenerated ±20% band. Each recomputed file is compared with its reference in the same way as at Level 2.
 
-The ranked-profile, quadrature and local-sensitivity studies are run directly:
+The screening studies that feed the default run are run directly from the repository folder. The last three read the ranked profiles written by `screening_studies.py` (a stored copy is in `model/evidence/`):
 
-```sh
-python model/dependability/screening_studies.py
-python model/dependability/quadrature_check.py
-python model/dependability/profile_validation.py sobol
-```
+| Command | Writes | Time |
+|---|---|---|
+| `python model/dependability/screening_studies.py` | ranked profiles, planner, summary, effort, equity and contracts | about 10 s |
+| `python model/dependability/quadrature_check.py` | `screening_quadrature.csv` | about 5 s |
+| `python model/dependability/profile_validation.py sobol` | `screening_sobol_winners.csv` and `screening_sobol_profiles.csv` | about 10 s |
+| `python model/dependability/profile_validation.py` | `screening_coupled.csv` (coupled check of the ranked profiles) | about 4 min |
 
-They write to `model/evidence/`. Their results feed the default run through the copies in `data/screening_*.csv`, so compare the two folders to check them.
+The times were measured on two CPU cores. The scripts write to `model/evidence/`. Their stored copies are in `data/screening_*.csv` (ranked profiles and competitors in `model/evidence/`). Compare each new file with its copy using the Level 2 tolerances.
 
 The record of the last clean-environment run is in `verification/reproduction.log`.
 
