@@ -50,10 +50,12 @@ python reproduce.py
 
 It then checks the regenerated files against the reference files:
 
-- 31 CSV files in `data/` with `pandas.testing.assert_frame_equal(rtol=1e-9, atol=1e-14)`;
+- 31 CSV files in `data/` with `pandas.testing.assert_frame_equal(rtol=1e-7, atol=1e-14)`; the largest relative difference for each file is printed;
 - 13 LaTeX table bodies in `sections/`, which must be identical character for character.
 
-Finally it redraws the 14 figures. The figures are not compared with reference images. Regenerated files go to `reproduced/`; the reference files are not modified.
+Finally it redraws the 14 figures.
+
+Between platforms and library builds the matrix-exponential results can differ in their last digits. On the reference machine and in a clean Python 3.12 environment, every file was identical except `worked_case_ctmc.csv`, which differed by 2e-9 relative. The tolerance of 1e-7 allows for this and is well below the precision of any number printed in the paper. The figures are not compared with reference images. Regenerated files go to `reproduced/`; the reference files are not modified.
 
 For speed, the default run reads stored results for the studies listed below instead of recomputing them. Level 3 says how to recompute each one.
 

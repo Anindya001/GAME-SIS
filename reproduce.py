@@ -7,9 +7,29 @@ import subprocess
 import sys
 import tempfile
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
+# Tolerances for regenerated CSV files. Runs on different platforms or library
+# builds differ in the last digits of the matrix-exponential results (about 2e-9
+# relative was observed between two environments); 1e-7 allows for this and is
+# still far below the precision of any number printed in the paper.
+RTOL, ATOL = 1e-7, 1e-14
+
+
+def max_relative_difference(actual, expected):
+    """Largest |a - e| / max(|e|, ATOL) over the numeric columns common to both frames."""
+    worst = 0.0
+    for column in expected.columns.intersection(actual.columns):
+        if pd.api.types.is_numeric_dtype(expected[column]) and pd.api.types.is_numeric_dtype(actual[column]) \
+                and len(actual) == len(expected):
+            a = actual[column].to_numpy(dtype=float)
+            e = expected[column].to_numpy(dtype=float)
+            both = np.isfinite(a) & np.isfinite(e)
+            if both.any():
+                worst = max(worst, float(np.max(np.abs(a[both] - e[both]) / np.maximum(np.abs(e[both]), ATOL))))
+    return worst
 NUMERICAL_OUTPUTS = (
     "threshold", "decisions", "sensitivity", "worked_case_ctmc",
     "orders", "gne", "budget_response", "deviations", "worked_limits", "results_lookup",
@@ -88,27 +108,34 @@ def main():
                 cwd=paper, env=environment, check=True,
             )
 
+        destination = ROOT / "reproduced"
+        for part in ("data", "figures", "sections"):
+            shutil.copytree(paper / part, destination / part, dirs_exist_ok=True)
+        print(f"Recreated CSVs, figures and LaTeX tables in {destination}")
+
+        failures = []
         for name in names:
             filename = name + ".csv"
             expected = pd.read_csv(ROOT / "data" / filename)
             actual = pd.read_csv(paper / "data" / filename)
-            pd.testing.assert_frame_equal(actual, expected, rtol=1e-9, atol=1e-14)
-            print(f"Matched {len(actual)} rows of {filename}")
-        for name in ("lookup_table","budget_table","preference_table","coupled_summary"):
-            table=Path("sections")/(name+".tex")
+            worst = max_relative_difference(actual, expected)
+            try:
+                pd.testing.assert_frame_equal(actual, expected, rtol=RTOL, atol=ATOL)
+                print(f"Matched {len(actual)} rows of {filename} (largest relative difference {worst:.1e})")
+            except AssertionError as error:
+                failures.append(filename)
+                print(f"DIFFERS {filename} (largest relative difference {worst:.1e}): {str(error).splitlines()[0]}")
+        tables = [Path("sections") / (n + ".tex") for n in ("lookup_table", "budget_table", "preference_table", "coupled_summary")]
+        tables += [Path("sections") / f"ext_{n}.tex" for n in EXTENDED_TABLES]
+        for table in tables:
             if (paper / table).read_text(encoding="utf-8") != (ROOT / table).read_text(encoding="utf-8"):
-                raise ValueError(f"Regenerated table differs from its reference: {table.name}")
-            print(f"Matched {table.name}")
-        for name in EXTENDED_TABLES:
-            table=Path("sections")/f"ext_{name}.tex"
-            if (paper / table).read_text(encoding="utf-8") != (ROOT / table).read_text(encoding="utf-8"):
-                raise ValueError(f"Regenerated table differs from its reference: {table.name}")
-            print(f"Matched {table.name}")
-        destination = ROOT / "reproduced"
-        shutil.copytree(paper / "data", destination / "data", dirs_exist_ok=True)
-        shutil.copytree(paper / "figures", destination / "figures", dirs_exist_ok=True)
-        shutil.copytree(paper / "sections", destination / "sections", dirs_exist_ok=True)
-        print(f"Recreated CSVs, figures and LaTeX tables in {destination}")
+                failures.append(table.name)
+                print(f"DIFFERS {table.name}")
+            else:
+                print(f"Matched {table.name}")
+        print(f"\n{len(names) + len(tables) - len(failures)}/{len(names) + len(tables)} reference files matched")
+        if failures:
+            raise SystemExit("Regenerated files differ from their references: " + ", ".join(failures))
 
 
 if __name__ == "__main__":
