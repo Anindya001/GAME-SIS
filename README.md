@@ -78,7 +78,7 @@ Each option can also be given on its own:
 | `--coupled-bands` | ±20% coupled band re-screen | 10 min to 1 h, depending on `--workers` |
 | `--wide-bands` | ±10, 20, 30 and 50% band convergence | about 15 min per worker |
 | `--joint` | 64-point joint Sobol study | about 15 min |
-| `--tight-band` | 1e-5 near-limit batch | a few minutes |
+| `--tight-band` | 1e-5 near-limit batch | about 6 min on two cores, in addition to Level 2 |
 
 When `--coupled-bands` and `--wide-bands` are given together, the convergence study uses the regenerated ±20% band. Each recomputed file is compared with its reference in the same way as at Level 2.
 
