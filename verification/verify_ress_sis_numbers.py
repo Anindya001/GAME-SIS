@@ -172,13 +172,13 @@ lD = lam * (1 + 0.10 * z * z); lS = lam * (1 + 0.08 * z * z)
 check("MTTF for 1e-6 /h, c=0.6 (years)", 1 / (lD + lS) / 8760, 56.1, tol=0.06, absolute=True)
 
 # ---- 13. Submission limits (RESS guide: abstract <=200 words; highlights 3-5, <=85 chars)
-ABSTRACT_SUBMITTED = """Hardware, proof-test and qualification decisions for a voted safety instrumented system are interdependent, yet separate departments often make them. GAME-SIS models these decisions as a finite game in which design, operations and qualification commit in turn within an admissible domain set by a periodic Markov screen of the probability of failure on demand (PFD), availability, spurious trips, repair and departmental capacity. Central optimisation, backward induction and simultaneous equilibria are compared on 207,360 physical configurations of a synthetic subsystem. At a PFD allocation of 10-3, design-first selection costs 16.52% more than the central optimum: the cheaper hardware it selects needs annual full tests and partial tests every six months or less, operations chooses quarterly tests, and the design saving becomes an operations cost. The proposal lowers the screened PFD by 12.2% but raises the spurious trip frequency by 89.7% and lowers one-year channel reliability by 15.49 percentage points. Letting operations commit first reduces the premium to 3.79%; in the investigated cases, qualification's position matters only near its capacity limit. The central minimax profile is not stable against a unilateral design deviation. Exact and IEC 61508-6 benchmarks, coupled Markov re-screens and joint physical-economic sampling show which findings depend on the assumptions."""
+ABSTRACT_SUBMITTED = """Hardware, proof-test, restoration and qualification decisions for a voted safety instrumented system are interdependent, yet departments with separate resource objectives often make them. GAME-SIS treats these decisions as a finite game in which design, operations and qualification commit in turn within an admissible domain set by periodic Markov models of the probability of failure on demand (PFD), availability, spurious trips and repair, and by departmental capacities. Centralised optimisation, backward induction and generalised Nash equilibria are compared on 414,720 profiles of a synthetic subsystem. At a PFD allocation of 10-3, design-first selection costs 16.52% more than the central optimum. Its cheaper hardware admits only annual full tests with partial tests at six months or less, and operations chooses quarterly tests because they lower its own utilisation. The resulting design has a 12.2% lower screened PFD but an 89.7% higher spurious trip frequency and a one-year channel reliability 15.49 percentage points lower. Letting operations commit first reduces the premium to 3.79%. The central minimax profile is not stable against a unilateral design deviation. Exact and IEC 61508-6 benchmarks, coupled Markov re-screens and joint physical-economic sampling show which findings depend on the assumptions."""
 HIGHLIGHTS = [
-    "Design, operations and qualification commit in turn within a shared RAMS screen",
-    "At a PFD allocation of 1E-3, design-first selection costs 16.5% more than the optimum",
-    "Delegated design lowers PFD but raises spurious trips and cuts channel reliability",
-    "Letting operations commit before design reduces the premium to 3.8%",
-    "In the cases studied, qualification mattered only when its capacity was nearly used",
+    "Game theory links departmental decisions to shared SIS dependability constraints",
+    "Distributed design authority changes RAMS performance and proof-test obligations",
+    "The order of departmental commitments changes the lifecycle cost premium",
+    "Centrally optimal configurations need not be stable for each department",
+    "Joint sensitivity analysis separates robust findings from model-dependent ones",
 ]
 
 
