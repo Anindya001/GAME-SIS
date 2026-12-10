@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "GAME-SIS: code and data for the game-theoretic design and proof-testing study of voted safety instrumented systems"
+type: software
+authors:
+  - family-names: Bhattacharyya
+    given-names: Anindya
+    orcid: "https://orcid.org/0009-0005-9264-523X"
+    affiliation: "Indira Gandhi Centre for Atomic Research, Kalpakkam, India"
+repository-code: "https://github.com/Anindya001/GAME-SIS"
+version: "1.0.0"
+abstract: >-
+  Models, solvers, reference outputs and verification scripts for a finite
+  sequential game in which hardware design, operations and qualification of a
+  voted safety instrumented system commit in turn within an admissible domain
+  set by a periodic Markov dependability screen and departmental capacities.
+keywords:
+  - safety instrumented systems
+  - proof testing
+  - probability of failure on demand
+  - Markov models
+  - game theory

@@ -41,5 +41,5 @@ def run():
             for m in (10,20,40):
                 z=pm.physics_group(np.array([d]),np.array([o]),[a],pm.SC[j],order=m)[a][0,0,pm.MI['pfd_ind']]
                 rows.append((row.rank,j,m,e,z,z-e))
-    pd.DataFrame(rows,columns='rank scenario order exact quadrature difference'.split()).to_csv(E/'quadrature_check.csv',index=False)
+    pd.DataFrame(rows,columns='rank scenario order exact quadrature difference'.split()).to_csv(E/'screening_quadrature.csv',index=False)
 if __name__=='__main__':run()

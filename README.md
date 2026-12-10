@@ -21,29 +21,82 @@ python -m pip install -r requirements.txt
 
 ## Reproducing the results
 
+There are three levels, in increasing order of run time.
+
+### Level 1: check the printed numbers (seconds)
+
 ```sh
-python reproduce.py
 python verification/verify_ress_sis_numbers.py
 python verification/verify_extended_numbers.py
 ```
 
-`reproduce.py` copies the code to a temporary folder and reruns every analysis. It then compares each regenerated CSV and LaTeX table with the reference files in `data/` and `sections/`, and redraws the 14 figures. The default run takes about three minutes. Regenerated files are written to `reproduced/`; the reference files are not modified.
+- `verify_ress_sis_numbers.py` recomputes the values that can be derived from other printed numbers, together with model properties (the propositions, the leading-order law and the cycle-map contraction) and the submission limits on the abstract and highlights. Its inputs are themselves rounded, so each tolerance allows for that rounding.
+- `verify_extended_numbers.py` compares each number quoted from the extended analyses with the full-precision CSVs in `data/`. A check passes only when the computed value rounds to the printed digits; a printed count must match exactly.
 
-Three studies are long, so by default `reproduce.py` reads their stored results. Rerun them with:
+With a copy of the manuscript source, add `--manuscript DIR` to either script. The first then reads the abstract and highlights from `DIR/frontmatter.tex` and `DIR/Highlights.txt` instead of its own copies; the second confirms that every printed value it checks appears in `DIR/body.tex` or `DIR/frontmatter.tex`.
+
+### Level 2: standard reproduction (about three minutes)
 
 ```sh
-python reproduce.py --coupled-bands --workers 4  # coupled PFD re-screen of the +/-20% boundary bands
-python reproduce.py --wide-bands --workers 2     # coupled re-screen at +/-10, 20, 30 and 50%
-python reproduce.py --joint                      # 64-point joint physical-economic Sobol study
-python reproduce.py --tight-band                 # dense matrix-exponential check of the 1e-5 band
+python reproduce.py
 ```
 
-Each of these needs between ten minutes and about an hour, depending on the number of workers.
+`reproduce.py` copies the code to a temporary folder and recomputes the following:
 
-The two verification scripts check the numbers printed in the paper:
+- the dependability screen of all 207,360 physical configurations;
+- the central, sequential and simultaneous solutions;
+- the economic, budget and preference studies;
+- the extended analyses.
 
-- `verify_ress_sis_numbers.py` checks values that can be derived from other printed numbers, model properties, the abstract and the highlights.
-- `verify_extended_numbers.py` checks the numbers quoted from the extended analyses against the CSVs in `data/`.
+It then checks the regenerated files against the reference files:
+
+- 31 CSV files in `data/` with `pandas.testing.assert_frame_equal(rtol=1e-9, atol=1e-14)`;
+- 13 LaTeX table bodies in `sections/`, which must be identical character for character.
+
+Finally it redraws the 14 figures. The figures are not compared with reference images. Regenerated files go to `reproduced/`; the reference files are not modified.
+
+For speed, the default run reads stored results for the studies listed below instead of recomputing them. Level 3 says how to recompute each one.
+
+- `data/screening_*.csv`: ranked-profile, quadrature and local physical-sensitivity studies, from `model/dependability/`.
+- `data/coupled_bands.csv` and `data/coupled_outcomes.csv`: coupled PFD re-screen of the ±20% boundary bands.
+- `data/tight_band_ctmc.csv`: dense matrix-exponential check of the 1e-5 band.
+- `data/joint_sensitivity.csv`: 64-point joint physical-economic Sobol study.
+- `data/coupled_bands_wide.csv` and `data/band_convergence.csv`: coupled re-screen at ±10, 20, 30 and 50%.
+
+### Level 3: extended reproduction (tens of minutes to hours)
+
+```sh
+python reproduce.py --coupled-bands --wide-bands --joint --tight-band --workers 4
+```
+
+Each option can also be given on its own:
+
+| Option | What it recomputes | Approximate time |
+|---|---|---|
+| `--coupled-bands` | ±20% coupled band re-screen | 10 min to 1 h, depending on `--workers` |
+| `--wide-bands` | ±10, 20, 30 and 50% band convergence | about 15 min per worker |
+| `--joint` | 64-point joint Sobol study | about 15 min |
+| `--tight-band` | 1e-5 near-limit batch | a few minutes |
+
+When `--coupled-bands` and `--wide-bands` are given together, the convergence study uses the regenerated ±20% band. Each recomputed file is compared with its reference in the same way as at Level 2.
+
+The ranked-profile, quadrature and local-sensitivity studies are run directly:
+
+```sh
+python model/dependability/screening_studies.py
+python model/dependability/quadrature_check.py
+python model/dependability/profile_validation.py sobol
+```
+
+They write to `model/evidence/`. Their results feed the default run through the copies in `data/screening_*.csv`, so compare the two folders to check them.
+
+The record of the last clean-environment run is in `verification/reproduction.log`.
+
+Every push to `main` runs Levels 1 and 2 on a fresh GitHub runner with the pinned packages (`.github/workflows/verify.yml`).
+
+## Citation
+
+Citation metadata are in `CITATION.cff`. Please cite the paper as well as the code.
 
 ## Layout
 
