@@ -1,0 +1,13 @@
+policy,player,deviations,gain_pp
+Least cost,D,21,0.0
+Least cost,O,73,0.0
+Least cost,Q,1,0.0
+Central minimax,D,21,1.343632370265646
+Central minimax,O,73,0.0
+Central minimax,Q,1,0.0
+Final check,D,31,0.0
+Final check,O,5,0.0
+Final check,Q,1,0.0
+Binding cap,D,27,0.0
+Binding cap,O,19,0.0
+Binding cap,Q,1,0.0

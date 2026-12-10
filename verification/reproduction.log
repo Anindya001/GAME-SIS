@@ -1,0 +1,60 @@
+Running threshold.py
+Running sensitivity.py
+Running paired_check.py
+Running game_checks.py
+Running ress_checks.py
+Exact budget: 2,576 distinct leaf costs, 7 response breakpoints.
+Running global_cost.py
+Running preferences.py
+Running narrative_figures.py
+Running lookup_table.py
+Running summary_tables.py
+Running extended_analyses.py
+Running extended_tables.py
+Running make_ress_figures.py
+wrote 14 figures to <temporary folder>/paper/figures
+Matched 23 rows of threshold.csv
+Matched 55 rows of decisions.csv
+Matched 12 rows of sensitivity.csv
+Matched 72 rows of worked_case_ctmc.csv
+Matched 24 rows of orders.csv
+Matched 23 rows of gne.csv
+Matched 221 rows of budget_response.csv
+Matched 12 rows of deviations.csv
+Matched 4 rows of worked_limits.csv
+Matched 20 rows of results_lookup.csv
+Matched 4 rows of shapley.csv
+Matched 32 rows of coalitions.csv
+Matched 168 rows of tie_counts.csv
+Matched 16 rows of tie_outcomes.csv
+Matched 5 rows of near_limit_counts.csv
+Matched 7 rows of exact_budget.csv
+Matched 128 rows of joint_cost.csv
+Matched 48 rows of preferences.csv
+Matched 36 rows of preferences_coupled.csv
+Matched 60 rows of architecture_funnel.csv
+Matched 23 rows of architecture_competitors.csv
+Matched 20 rows of alternative_objectives.csv
+Matched 3 rows of rams_margins.csv
+Matched 6 rows of counterfactual.csv
+Matched 45 rows of physical_tradeoff.csv
+Matched 384 rows of qualification_activity.csv
+Matched 24 rows of benchmarks.csv
+Matched 24 rows of structure_sensitivity.csv
+Matched 4 rows of toy_case.csv
+Matched 3372 rows of central_tradeoff.csv
+Matched 12 rows of designfirst_schedules.csv
+Matched lookup_table.tex
+Matched budget_table.tex
+Matched preference_table.tex
+Matched coupled_summary.tex
+Matched ext_funnel.tex
+Matched ext_matrix.tex
+Matched ext_competitors.tex
+Matched ext_margins.tex
+Matched ext_counterfactual.tex
+Matched ext_benchmarks.tex
+Matched ext_structure.tex
+Matched ext_band.tex
+Matched ext_toy.tex
+Recreated CSVs, figures and LaTeX tables in ./reproduced
