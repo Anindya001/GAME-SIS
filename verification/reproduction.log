@@ -1,3 +1,203 @@
+Clean-environment run: fresh clone of commit 2353af1, 2026-12-10T18:34Z
+Python 3.12.3; matplotlib==3.10.8 numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 
+
+== Level 1: python verification/verify_ress_sis_numbers.py
+  Fig. 8a PFD bar, least cost: 90.4% of 0.90p (read against the figure)
+  Fig. 8a PFD bar, final check: 79.4% of 0.90p (read against the figure)
+  Fig. 8a PFD bar, binding cap: 94.8% of 0.90p (read against the figure)
+  Implied M({O})-M(0) = 5000.06 CU/yr; M({D,O})-M({O}) = 208.80 CU/yr
+  Example selections: final check ('dL', 'oS'), binding cap ('dH', 'oL')
+  abstract and highlights checked from the copies held here (use --manuscript DIR to read the manuscript)
+  eta: least cost 1.1982e-06/h, final check 2.0629e-06/h, ratio 1.722
+  Pind (independent part only, nominal) = 1.2423e-04; leading order 1.2532e-04; cycles 6
+  stylised premium peaks at 179.01% for lambda*T <= 2.632e-01 (dimensionless)
+PASS  Design actions 5x3x2^2: computed 60, reported 60
+PASS  Surveillance/partial pairs (nested): computed 6, reported 6
+PASS  Maintenance schedules x full {1,2,5}: computed 18, reported 18
+PASS  Operations actions 18x2^4: computed 288, reported 288
+PASS  Profiles 12x60x288x2: computed 414720, reported 414720
+PASS  Table 12 eps_min at 1e-2: computed 1.25248, reported 1.25
+PASS  Table 20 central minimax premium at 1e-2: computed 4.609, reported 4.61
+PASS  Table 12 eps_min at 1e-3: computed 16.5229, reported 16.52
+PASS  Table 20 central minimax premium at 1e-3: computed 0.986487, reported 0.99
+PASS  Table 12 eps_min at 1e-4: computed 9.01678, reported 9.02
+PASS  Table 20 central minimax premium at 1e-4: computed 5.82385, reported 5.82
+PASS  Table 12 eps_min at 1e-5: computed 1.28857, reported 1.29
+PASS  Table 20 central minimax premium at 1e-5: computed 2.20207, reported 2.2
+PASS  Ceiling 1.10 W0 (kCU/yr): computed 34.6786, reported 34.679
+PASS  Binding-cap premium 33.644: computed 6.71826, reported 6.72
+PASS  Operations-first premium 32.722: computed 3.79369, reported 3.79
+PASS  Price of anarchy 2oo3: computed 1.16523, reported 1.1652
+PASS  Fig. 8a least cost / allowance (%): computed 90.9091, reported 90.9
+PASS  Fig. 8a final check / allowance (%): computed 105.93, reported 105.9
+PASS  Fig. 8a binding cap / allowance (%): computed 97.0166, reported 97.0
+PASS  Departmental shifts sum to premium (kCU): computed 5.209, reported 5.209
+PASS  Fig. 9a operations utilisation rise 31.2-16.8 (pp) from 5.755/40: computed 14.3875, reported 14.399999999999999
+PASS  Ordered terms sum (CU/yr): computed 5208.84, reported 5208.85
+PASS  Hardware share (%): computed 97.0014, reported 97.0
+PASS  Ordered sum vs Table 12 premium (CU/yr): computed 5208.84, reported 5209.0
+PASS  Shapley sum (CU/yr): computed 5208.85, reported 5208.85
+PASS  Shapley design share (%): computed 50.505, reported 50.5
+PASS  Shapley closure: y + x equals hw + mo: computed 5208.86, reported 5208.84
+PASS  Example: design-first premium (%): computed 22.2222, reported 22.22
+PASS  Example: binding cap selects (dH,oL) cost: computed 9, reported 9
+PASS  Prop. 5 peak rises 0.4 -> 0.7: computed 0.3, reported 0.3
+PASS  2oo3 time-averaged PFD / (eta L)^2 -> 1: computed 0.99562, reported 1.0
+PASS  Cycle-average substitution 3(eta L/2)^2/(eta L)^2: computed 0.75, reported 0.75
+PASS  10^-5 margin (8.886 vs 9.0) %: computed 1.26667, reported 1.27
+PASS  Pair-shock margin from archived full precision (%): computed 0.552058, reported 0.55
+PASS  Availability loss 1-0.999971 (h/yr): computed 0.25404, reported 0.25
+PASS  Re-screened 10^-5 premium 60.762/56.766: computed 7.03943, reported 7.04
+PASS  Table 21 row 1 premium: computed 16.5229, reported 16.52
+PASS  Table 21 row 2 premium: computed 8.49972, reported 8.5
+PASS  Table 21 row 3 premium: computed 30.9658, reported 30.97
+PASS  Table 21 row 4 premium: computed 21.4951, reported 21.5
+PASS  Table 21 row 5 premium: computed 13.0195, reported 13.02
+PASS  Table 21 row 6 premium: computed 17.1795, reported 17.18
+PASS  Order effect saving (CU/yr) 36.735-32.722: computed 4013, reported 4013
+PASS  A.1 N=3,S=P=3,L=1: np: computed 9, reported 9
+PASS  A.1 N=3,S=P=3,L=1: nF: computed 3, reported 3
+PASS  A.1 N=3,S=P=12,L=2: np: computed 1.5, reported 1.5
+PASS  A.1 nested identity ns+np+nF=12N/S: computed 16, reported 16.0
+PASS  Annuity factor A_30 at 4%: computed 17.292, reported 17.292
+PASS  Fig. 4 least cost (12 mo / 2 yr) total: computed 2, reported 2
+PASS  Fig. 4 final check (3 mo / 1 yr) partial: computed 6, reported 6
+PASS  Fig. 4 final check total: computed 8, reported 8
+PASS  Fig. 4 binding cap (6 mo / 1 yr) total: computed 4, reported 4
+PASS  MTTF for 1e-6 /h, c=0.6 (years): computed 56.1228, reported 56.1
+PASS  Submitted abstract <= 200 words: computed 190, reported 200
+PASS  Highlight <= 85 chars: 'Game theory links departmental decisions...': computed 80, reported 85
+PASS  Highlight <= 85 chars: 'Distributed design authority changes RAM...': computed 80, reported 85
+PASS  Highlight <= 85 chars: 'The order of departmental commitments ch...': computed 72, reported 85
+PASS  Highlight <= 85 chars: 'Centrally optimal configurations need no...': computed 71, reported 85
+PASS  Highlight <= 85 chars: 'Joint sensitivity analysis separates rob...': computed 78, reported 85
+PASS  Highlight count 3-5: computed 5, reported 5
+PASS  Prop. 1: Dobrushin coefficient <= 1-qF(1-pH): computed 0.00999279, reported 0.010098999999999969
+PASS  Prop. 1: cycles to 1e-13 within geometric bound: computed 6, reported 6.5139345181781225
+PASS  Prop. 2: leading-order 3<U^2> vs Markov Pind (ratio): computed 1.00878, reported 1.0
+PASS  Prop. 2: elasticity of Pind in lambda (2oo3, -> 2): computed 1.94408, reported 2.0
+PASS  Prop. 2: scaling P(lambda/2, 2T) / P(lambda, T): computed 1.00002, reported 1.0
+PASS  Prop. 6: premium zero when one profile is feasible: computed 0, reported 0
+PASS  Prop. 6: premium zero when every profile is feasible: computed 0, reported 0
+PASS  Prop. 6: premium positive at an intermediate allocation: computed 179.01, reported >0
+
+69/69 checks pass
+
+== Level 1: python verification/verify_extended_numbers.py
+PASS physical configurations: computed 207360, reported 207360
+PASS PFD-admissible at 1e-3: computed 105964, reported 105964
+PASS RAMS-admissible at 1e-3: computed 17804, reported 17804
+PASS admitted at 1e-3: computed 35588, reported 35588
+PASS within 10% at 1e-3: computed 472, reported 472
+PASS admitted at 1e-2: computed 45596, reported 45596
+PASS admitted at 1e-5: computed 148, reported 148
+PASS other limits remove at least 83%: computed 83.1981, reported 83
+PASS other limits remove at most 86%: computed 86.2016, reported 86
+PASS 2oo3-D PFD-admissible at 1e-5: computed 16, reported 16
+PASS votes admitted at 1e-2: computed 7, reported 7
+PASS votes admitted at 1e-5: computed 2, reported 2
+PASS 2oo4 cost ratio 1e-3 (13.3%): computed 13.2857, reported 13.3
+PASS 3oo4 cost ratio 1e-3 (17.9%): computed 17.8746, reported 17.9
+PASS design-first premium 2oo4 1e-3: computed 17.1497, reported 17.15
+PASS design-first premium 3oo4 1e-3: computed 17.7084, reported 17.71
+PASS design-first premium 2oo4 1e-4: computed 5.35345, reported 5.35
+PASS design-first premium 3oo4 1e-4: computed 12.6353, reported 12.64
+PASS margin m_pfd cheapest_global: computed 9.60977, reported 9.6
+PASS margin m_pfd sequential: computed 20.6079, reported 20.6
+PASS margin m_str cheapest_global: computed 72.4356, reported 72.4
+PASS margin m_str sequential: computed 47.7155, reported 47.7
+PASS margin m_channel_R1y cheapest_global: computed 75.8667, reported 75.9
+PASS margin m_channel_R1y sequential: computed 24.2307, reported 24.2
+PASS margin m_availability cheapest_global: computed 98.489, reported 98.5
+PASS margin m_availability sequential: computed 97.1327, reported 97.1
+PASS trip frequency +89.7%: computed 89.6812, reported 89.7
+PASS screened PFD -12.2%: computed -12.1674, reported -12.2
+PASS channel reliability -15.49 pp: computed 15.4908, reported 15.49
+PASS B saves 2.250 kCU: computed 2.24993, reported 2.25
+PASS B PFD 4.5x ceiling: computed 4.50312, reported 4.5
+PASS E PFD 2.6x ceiling: computed 2.63036, reported 2.6
+PASS F minus E 6.288 kCU: computed 6.28841, reported 6.288
+PASS D PFD 27.8% of ceiling: computed 27.843, reported 27.8
+PASS C PFD 66.6% of ceiling: computed 66.5904, reported 66.6
+PASS design utilisation 33.43: computed 33.4266, reported 33.43
+PASS design utilisation 30.15: computed 30.1467, reported 30.15
+PASS operations utilisation 16.80: computed 16.7986, reported 16.8
+PASS operations utilisation 31.19: computed 31.1867, reported 31.19
+PASS profiles within allowance: computed 472, reported 472
+PASS peak range low: computed 43.5891, reported 43.59
+PASS peak range high: computed 52.6159, reported 52.62
+PASS min peak within 25%: computed 43.2995, reported 43.3
+PASS smallest margin low: computed 0.347879, reported 0.35
+PASS smallest margin high: computed 75.1848, reported 75.2
+PASS max-margin profile premium 9.10%: computed 9.09504, reported 9.1
+PASS max-margin PFD margin 77.9%: computed 77.8605, reported 77.9
+PASS least-cost peak utilisation 43.69%: computed 43.6912, reported 43.69
+PASS max-margin peak utilisation 47.93%: computed 47.9294, reported 47.93
+PASS min-spread cost 34.354 kCU: computed 34.3544, reported 34.354
+PASS spread 26.9 pp: computed 26.8926, reported 26.9
+PASS spread 19.0 pp: computed 18.9534, reported 19
+PASS qualification grid size: computed 384, reported 384
+PASS qualification feasible: computed 165, reported 165
+PASS qualification active: computed 16, reported 16
+PASS active threshold 94.7%: computed 94.7015, reported 94.7
+PASS design-first range 25.3 pp: computed 25.2845, reported 25.3
+PASS operations-first range 24.2 pp: computed 24.2112, reported 24.2
+PASS example DQO 24.21%: computed 24.2112, reported 24.21
+PASS example DOQ 2.62%: computed 2.62066, reported 2.62
+PASS model vs exact max 0.013%: computed 0.0128883, reported 0.013
+PASS IEC vs exact min 0.8%: computed 0.823738, reported 0.8
+PASS IEC vs exact max 9.6%: computed 9.55421, reported 9.6
+PASS model/IEC min 1.04: computed 1.03979, reported 1.04
+PASS model/IEC max 1.71: computed 1.71311, reported 1.71
+PASS structure D-first min 12.37: computed 12.3652, reported 12.37
+PASS structure D-first max 25.24: computed 25.2356, reported 25.24
+PASS structure O-first min 0.79: computed 0.789227, reported 0.79
+PASS structure O-first max 7.15: computed 7.14993, reported 7.15
+PASS structure: operations first lower at 1e-3 and 1e-4: computed 16, reported 16
+PASS toy Tmax 8.66 months: computed 8.66377, reported 8.66
+PASS leading-term interval 4.33 months: computed 4.33189, reported 4.33
+PASS joint feasible at 1e-3: computed 64, reported 64
+PASS joint 2oo3 at 1e-3: computed 64, reported 64
+PASS joint median D-first 1e-3: computed 12.214, reported 12.21
+PASS joint p5 D-first 1e-3: computed 3.37279, reported 3.37
+PASS joint p95 D-first 1e-3: computed 20.8014, reported 20.8
+PASS joint O-first lower at 1e-3: computed 61, reported 61
+PASS joint median O-first 1e-3: computed 1.41263, reported 1.41
+PASS joint shorter interval: computed 63, reported 63
+PASS joint higher rate: computed 48, reported 48
+PASS joint higher trips: computed 52, reported 52
+PASS joint lower PFD: computed 30, reported 30
+PASS joint median D-first 1e-4: computed 7.78981, reported 7.79
+PASS joint O-first lower at 1e-4: computed 62, reported 62
+PASS joint empty at 1e-5: computed 19, reported 19
+PASS joint 2oo4-D at 1e-5: computed 32, reported 32
+PASS joint 2oo4 at 1e-5: computed 9, reported 9
+PASS joint median D-first 1e-5: computed 0.712884, reported 0.71
+PASS rank correlation test charge: computed 0.430357, reported 0.43
+PASS rank correlation common cause: computed 0.274359, reported 0.27
+PASS infeasibility vs rate: computed 0.580388, reported 0.58
+PASS infeasibility vs common cause: computed 0.532253, reported 0.53
+PASS band: one final premium at 0.001: computed 1, reported 1
+PASS band: one binding premium at 0.001: computed 1, reported 1
+PASS band: one final premium at 0.0001: computed 1, reported 1
+PASS band: one binding premium at 0.0001: computed 1, reported 1
+PASS band ratio min 0.58: computed 0.584611, reported 0.58
+PASS band ratio max 1.37: computed 1.36514, reported 1.37
+PASS band W0 at 1e-5 from 20%: computed 56.7663, reported 56.766
+PASS 1e-2 design first 1.25%: computed 1.25289, reported 1.25
+PASS 1e-2 operations first 1.87%: computed 1.86996, reported 1.87
+PASS design-first hardware: full tests annual only: computed 1, reported 1
+PASS design-first hardware: longest partial 6 months: computed 6, reported 6
+PASS six-month schedule needs enhanced procedures: computed 1, reported 1
+PASS chosen schedule quarterly: computed 3, reported 3
+PASS chosen operations utilisation 31.19%: computed 31.1867, reported 31.19
+PASS six-month alternative utilisation 31.79%: computed 31.7863, reported 31.79
+PASS chosen schedule cost 36.735 kCU: computed 36.735, reported 36.735
+PASS six-month alternative cost 36.579 kCU: computed 36.5788, reported 36.579
+
+110/110 checks passed
+
+== Level 2: python reproduce.py
 Running threshold.py
 Running sensitivity.py
 Running paired_check.py
@@ -12,38 +212,41 @@ Running summary_tables.py
 Running extended_analyses.py
 Running extended_tables.py
 Running make_ress_figures.py
+findfont: Font family ['cursive'] not found. Falling back to DejaVu Sans.
+findfont: Generic family 'cursive' not found because none of the following families were found: Apple Chancery, Textile, Zapf Chancery, Sand, Script MT, Felipa, Comic Neue, Comic Sans MS, cursive
 wrote 14 figures to <temporary folder>/paper/figures
-Matched 23 rows of threshold.csv
-Matched 55 rows of decisions.csv
-Matched 12 rows of sensitivity.csv
-Matched 72 rows of worked_case_ctmc.csv
-Matched 24 rows of orders.csv
-Matched 23 rows of gne.csv
-Matched 221 rows of budget_response.csv
-Matched 12 rows of deviations.csv
-Matched 4 rows of worked_limits.csv
-Matched 20 rows of results_lookup.csv
-Matched 4 rows of shapley.csv
-Matched 32 rows of coalitions.csv
-Matched 168 rows of tie_counts.csv
-Matched 16 rows of tie_outcomes.csv
-Matched 5 rows of near_limit_counts.csv
-Matched 7 rows of exact_budget.csv
-Matched 128 rows of joint_cost.csv
-Matched 48 rows of preferences.csv
-Matched 36 rows of preferences_coupled.csv
-Matched 60 rows of architecture_funnel.csv
-Matched 23 rows of architecture_competitors.csv
-Matched 20 rows of alternative_objectives.csv
-Matched 3 rows of rams_margins.csv
-Matched 6 rows of counterfactual.csv
-Matched 45 rows of physical_tradeoff.csv
-Matched 384 rows of qualification_activity.csv
-Matched 24 rows of benchmarks.csv
-Matched 24 rows of structure_sensitivity.csv
-Matched 4 rows of toy_case.csv
-Matched 3372 rows of central_tradeoff.csv
-Matched 12 rows of designfirst_schedules.csv
+Recreated CSVs, figures and LaTeX tables in ./reproduced
+Matched 23 rows of threshold.csv (largest relative difference 0.0e+00)
+Matched 55 rows of decisions.csv (largest relative difference 0.0e+00)
+Matched 12 rows of sensitivity.csv (largest relative difference 0.0e+00)
+Matched 72 rows of worked_case_ctmc.csv (largest relative difference 2.0e-09)
+Matched 24 rows of orders.csv (largest relative difference 0.0e+00)
+Matched 23 rows of gne.csv (largest relative difference 0.0e+00)
+Matched 221 rows of budget_response.csv (largest relative difference 0.0e+00)
+Matched 12 rows of deviations.csv (largest relative difference 0.0e+00)
+Matched 4 rows of worked_limits.csv (largest relative difference 0.0e+00)
+Matched 20 rows of results_lookup.csv (largest relative difference 0.0e+00)
+Matched 4 rows of shapley.csv (largest relative difference 0.0e+00)
+Matched 32 rows of coalitions.csv (largest relative difference 0.0e+00)
+Matched 168 rows of tie_counts.csv (largest relative difference 0.0e+00)
+Matched 16 rows of tie_outcomes.csv (largest relative difference 0.0e+00)
+Matched 5 rows of near_limit_counts.csv (largest relative difference 0.0e+00)
+Matched 7 rows of exact_budget.csv (largest relative difference 0.0e+00)
+Matched 128 rows of joint_cost.csv (largest relative difference 0.0e+00)
+Matched 48 rows of preferences.csv (largest relative difference 0.0e+00)
+Matched 36 rows of preferences_coupled.csv (largest relative difference 0.0e+00)
+Matched 60 rows of architecture_funnel.csv (largest relative difference 0.0e+00)
+Matched 23 rows of architecture_competitors.csv (largest relative difference 0.0e+00)
+Matched 20 rows of alternative_objectives.csv (largest relative difference 0.0e+00)
+Matched 3 rows of rams_margins.csv (largest relative difference 0.0e+00)
+Matched 6 rows of counterfactual.csv (largest relative difference 0.0e+00)
+Matched 45 rows of physical_tradeoff.csv (largest relative difference 0.0e+00)
+Matched 384 rows of qualification_activity.csv (largest relative difference 0.0e+00)
+Matched 24 rows of benchmarks.csv (largest relative difference 0.0e+00)
+Matched 24 rows of structure_sensitivity.csv (largest relative difference 0.0e+00)
+Matched 4 rows of toy_case.csv (largest relative difference 0.0e+00)
+Matched 3372 rows of central_tradeoff.csv (largest relative difference 0.0e+00)
+Matched 12 rows of designfirst_schedules.csv (largest relative difference 0.0e+00)
 Matched lookup_table.tex
 Matched budget_table.tex
 Matched preference_table.tex
@@ -57,4 +260,76 @@ Matched ext_benchmarks.tex
 Matched ext_structure.tex
 Matched ext_band.tex
 Matched ext_toy.tex
+
+44/44 reference files matched
+elapsed 150 s
+
+== Level 3 option: python reproduce.py --tight-band (same environment, commit 7e5a8a1; the reproduction code is unchanged since)
+Running threshold.py
+Running sensitivity.py
+Running paired_check.py
+Running game_checks.py
+Running ress_checks.py
+Exact budget: 2,576 distinct leaf costs, 7 response breakpoints.
+Running global_cost.py
+Running preferences.py
+Running narrative_figures.py
+Running lookup_table.py
+Running tight_validation.py
+Running summary_tables.py
+Running extended_analyses.py
+Running extended_tables.py
+Running make_ress_figures.py
+findfont: Font family ['cursive'] not found. Falling back to DejaVu Sans.
+findfont: Generic family 'cursive' not found because none of the following families were found: Apple Chancery, Textile, Zapf Chancery, Sand, Script MT, Felipa, Comic Neue, Comic Sans MS, cursive
+wrote 14 figures to <temporary folder>/paper/figures
 Recreated CSVs, figures and LaTeX tables in ./reproduced
+Matched 23 rows of threshold.csv (largest relative difference 0.0e+00)
+Matched 55 rows of decisions.csv (largest relative difference 0.0e+00)
+Matched 12 rows of sensitivity.csv (largest relative difference 0.0e+00)
+Matched 72 rows of worked_case_ctmc.csv (largest relative difference 2.0e-09)
+Matched 24 rows of orders.csv (largest relative difference 0.0e+00)
+Matched 23 rows of gne.csv (largest relative difference 0.0e+00)
+Matched 221 rows of budget_response.csv (largest relative difference 0.0e+00)
+Matched 12 rows of deviations.csv (largest relative difference 0.0e+00)
+Matched 4 rows of worked_limits.csv (largest relative difference 0.0e+00)
+Matched 20 rows of results_lookup.csv (largest relative difference 0.0e+00)
+Matched 4 rows of shapley.csv (largest relative difference 0.0e+00)
+Matched 32 rows of coalitions.csv (largest relative difference 0.0e+00)
+Matched 168 rows of tie_counts.csv (largest relative difference 0.0e+00)
+Matched 16 rows of tie_outcomes.csv (largest relative difference 0.0e+00)
+Matched 5 rows of near_limit_counts.csv (largest relative difference 0.0e+00)
+Matched 7 rows of exact_budget.csv (largest relative difference 0.0e+00)
+Matched 128 rows of joint_cost.csv (largest relative difference 0.0e+00)
+Matched 48 rows of preferences.csv (largest relative difference 0.0e+00)
+Matched 36 rows of preferences_coupled.csv (largest relative difference 0.0e+00)
+Matched 112 rows of tight_band_ctmc.csv (largest relative difference 6.2e-11)
+Matched 1 rows of tight_band_outcomes.csv (largest relative difference 0.0e+00)
+Matched 60 rows of architecture_funnel.csv (largest relative difference 0.0e+00)
+Matched 23 rows of architecture_competitors.csv (largest relative difference 0.0e+00)
+Matched 20 rows of alternative_objectives.csv (largest relative difference 0.0e+00)
+Matched 3 rows of rams_margins.csv (largest relative difference 0.0e+00)
+Matched 6 rows of counterfactual.csv (largest relative difference 0.0e+00)
+Matched 45 rows of physical_tradeoff.csv (largest relative difference 0.0e+00)
+Matched 384 rows of qualification_activity.csv (largest relative difference 0.0e+00)
+Matched 24 rows of benchmarks.csv (largest relative difference 0.0e+00)
+Matched 24 rows of structure_sensitivity.csv (largest relative difference 0.0e+00)
+Matched 4 rows of toy_case.csv (largest relative difference 0.0e+00)
+Matched 3372 rows of central_tradeoff.csv (largest relative difference 0.0e+00)
+Matched 12 rows of designfirst_schedules.csv (largest relative difference 0.0e+00)
+Matched lookup_table.tex
+Matched budget_table.tex
+Matched preference_table.tex
+Matched coupled_summary.tex
+Matched ext_funnel.tex
+Matched ext_matrix.tex
+Matched ext_competitors.tex
+Matched ext_margins.tex
+Matched ext_counterfactual.tex
+Matched ext_benchmarks.tex
+Matched ext_structure.tex
+Matched ext_band.tex
+Matched ext_toy.tex
+
+46/46 reference files matched
+elapsed 484 s
