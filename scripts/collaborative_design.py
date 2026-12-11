@@ -21,7 +21,9 @@ def sff(D,a,mode='nominal'):
     lam,dc,mit,mod=D.T
     z=(dc-.3)/.69
     ld,ls=lam*(1+.10*z*z),lam*(1+.08*z*z)
-    if mode=='no_overhead':ld=ls=lam
+    # Equal safe and dangerous rates: cancel lambda analytically to avoid
+    # rate-dependent roundoff at the inclusive 90% SFF threshold.
+    if mode=='no_overhead':return (1.+dc)/2.
     if mode=='ccf_adjusted':dc=dc*(1-.5*np.where(mit>0,.005,.02)*(.4 if a[3] else 1))
     return (ls+dc*ld)/(ls+ld)
 
