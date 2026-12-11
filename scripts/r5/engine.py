@@ -127,6 +127,52 @@ def group_key(a, di, oi):
     return (a[1], a[3], di, *(float(x) for x in _GO[oi][3:6]))
 
 
+def stable_reward_expm(Q, R, t):
+    """Transition and integrated rewards with stochastic semigroup squaring.
+
+    Use the dense exponential when its transition block passes a row-mass
+    test. For long/stiff intervals that fail, subdivide the interval and
+    compose its stochastic transition and reward operators. Normalise only
+    roundoff-size errors in probability rows; retain the independent
+    cycle-level mass and nonnegativity assertions.
+    """
+    from scipy.linalg import expm
+    import math
+    n, nr = R.shape
+    aug = np.zeros((n+nr,n+nr))
+    aug[:n,:n] = Q
+    aug[:n,n:] = R
+    def blocks(h):
+        m = expm(aug*h)
+        return m[:n,:n], m[:n,n:]
+    def check(P,H,h):
+        return (np.isfinite(P).all() and np.isfinite(H).all()
+                and np.max(np.abs(P.sum(1)-1)) < 1e-11
+                and P.min() >= -1e-13
+                and H.min() >= -1e-11*max(1.,h)
+                and H.max() <= h*(1+1e-10)+1e-12)
+    def clean(P,H,h):
+        if not check(P,H,h):
+            raise ArithmeticError("Invalid transition/reward operator at interval "+str(h))
+        P=np.maximum(P,0)
+        P/=P.sum(1,keepdims=True)
+        return P,np.maximum(H,0)
+    P,H=blocks(t)
+    if check(P,H,t):
+        return clean(P,H,t)
+    # Avoid a large norm in the base exponential; semigroup composition
+    # preserves the exact transition/reward relation in exact arithmetic.
+    nsplit=max(1,math.ceil(math.log2(max(1.,float(np.max(-np.diag(Q)))*t/16.))))
+    h=t/(2**nsplit)
+    P,H=clean(*blocks(h),h)
+    for _ in range(nsplit):
+        H=H+P@H
+        P=P@P
+        h*=2
+        P,H=clean(P,H,h)
+    return P,H
+
+
 def _evaluate_union(job):
     """Evaluate a generator group with one augmented exponential per interval,
     carrying the reward columns of every (vote, online) pair in the group."""
@@ -174,8 +220,7 @@ def _evaluate_union(job):
 
             def op(t):
                 if t not in cache:
-                    mat = expm(aug * t)
-                    cache[t] = (mat[:size, :size], mat[:size, size:])
+                    cache[t] = stable_reward_expm(Q, aug[:size,size:], t)
                 return cache[t]
             for a, oi in need:
                 L, ts, tp, enh, fast, stock, on = tuple(_O[oi])
