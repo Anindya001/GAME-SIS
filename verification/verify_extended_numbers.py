@@ -271,7 +271,7 @@ check("sweep sequential peak before 43.75%", prev.peak_pct, "43.75")
 check("sweep sequential peak after 45.13%", row.peak_pct, "45.13")
 check("sweep rise 1.38 pp", row.peak_pct - prev.peak_pct, "1.38")
 check("sweep central minimax 43.59%", row.central_pct, "43.59")
-check("sweep thresholds", len(eb), "7")
+check("sweep thresholds after the initial row", len(eb) - 1, "6")
 sw = pd.read_csv(D / "screening_sobol_winners.csv")
 central = {1e-2: "2oo3", 1e-3: "2oo3", 1e-4: "2oo3", 1e-5: "2oo4-D"}
 for p_, any_pass, wins in ((1e-2, "32", "31"), (1e-3, "28", "28"), (1e-4, "28", "12"), (1e-5, "11", "11")):
