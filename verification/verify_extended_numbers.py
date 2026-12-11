@@ -11,8 +11,8 @@ the computed value rounds to the printed digits, that is, when it lies within
 half a unit of the last printed digit. A whole number printed for a count
 must match exactly; a whole number printed for a continuous quantity (such
 as a percentage) is treated as rounded to the nearest unit. With
---manuscript, each printed value is also looked up in DIR/body.tex and
-DIR/frontmatter.tex. Exit status 1 if any check fails.
+--manuscript, each printed value is also looked up in the manuscript source in
+DIR (frontmatter.tex, the article body and supplement_body.tex when present). Exit status 1 if any check fails.
 """
 from pathlib import Path
 import math
@@ -205,9 +205,27 @@ check("six-month alternative utilisation 31.79%", 100 * alt6, "31.79")
 check("chosen schedule cost 36.735 kCU", ch.cost / 1e3, "36.735")
 check("six-month alternative cost 36.579 kCU", sc[sc.partial_months.eq(6) & sc.Q_id.eq(ch.Q_id)].cost.min() / 1e3, "36.579")
 
+# Operations-first and binding-cap columns of the worked-policy table (article Table 3)
+o5 = at(o, 1e-5).set_index("order")
+check("1e-5 operations first 0.77%", 100 * o5.loc["ODQ", "premium"], "0.77")
+o3 = at(o, 1e-3).set_index("order").loc["ODQ"]
+of = ct.iloc[(ct.cost - o3.cost).abs().argsort().iloc[0]]
+check("operations-first profile is the 32.722 kCU profile", of.cost / 1e3, "32.722")
+check("operations-first partial test 12 months", of.partial_months, "12")
+check("operations-first full test 5 years", of.full_years, "5")
+check("operations-first worst PFD 60.4% of ceiling", 100 * of.pfd / 9e-4, "60.4")
+check("operations-first spurious trips 0.0022 per year", of["str"], "0.0022")
+check("operations-first channel reliability 0.928", of.channel_R1y, "0.928")
+check("operations-first peak utilisation 46.09%", 100 * of.peak, "46.09")
+bc_ = ct.iloc[(ct.cost - 33644.357).abs().argsort().iloc[0]]
+check("binding-cap worst PFD 94.8% of ceiling", 100 * bc_.pfd / 9e-4, "94.8")
+check("binding-cap spurious trips 0.0028 per year", bc_["str"], "0.0028")
+check("binding-cap channel reliability 0.778", bc_.channel_R1y, "0.778")
+
 if "--manuscript" in sys.argv:
     ms = Path(sys.argv[sys.argv.index("--manuscript") + 1])
-    text = " ".join((ms / f).read_text(encoding="utf-8") for f in ("frontmatter.tex", "body.tex"))
+    names = ["frontmatter.tex", "body.tex", "main_body.tex", "supplement_body.tex"]
+    text = " ".join((ms / f).read_text(encoding="utf-8") for f in names if (ms / f).exists())
     text = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)          # 35,588 -> 35588
     for name, printed in printed_values:
         bare = printed.replace(",", "").lstrip("-")

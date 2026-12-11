@@ -33,7 +33,7 @@ python verification/verify_extended_numbers.py
 - `verify_ress_sis_numbers.py` recomputes the values that can be derived from other printed numbers, together with model properties (the propositions, the leading-order law and the cycle-map contraction) and the submission limits on the abstract and highlights. Its inputs are themselves rounded, so each tolerance allows for that rounding.
 - `verify_extended_numbers.py` compares each number quoted from the extended analyses with the full-precision CSVs in `data/`. A check passes only when the computed value rounds to the printed digits; a printed count must match exactly.
 
-With a copy of the manuscript source, add `--manuscript DIR` to either script. The first then reads the abstract and highlights from `DIR/frontmatter.tex` and `DIR/Highlights.txt` instead of its own copies; the second confirms that every printed value it checks appears in `DIR/body.tex` or `DIR/frontmatter.tex`.
+With a copy of the manuscript source, add `--manuscript DIR` to either script. The first then reads the abstract and highlights from `DIR/frontmatter.tex` and `DIR/Highlights.txt` instead of its own copies; the second confirms that every printed value it checks appears in the article or the supplementary material (`frontmatter.tex`, `main_body.tex` and `supplement_body.tex`).
 
 ### Level 2: standard reproduction (about three minutes)
 
