@@ -7,8 +7,8 @@ import physical_model as pm
 from governance import sequential,sequential_checked
 from compute_physics import MIN,SCREEN,SM
 E=Path(__file__).resolve().parents[1]/'data'
-def build_menu(return_lco=False):
-    D,O=pm.menus(); did=np.flatnonzero((D[:,0]>=1e-6)&(D[:,1]<=.8));oid=np.flatnonzero(O[:,1]>=3)
+def build_menu(return_lco=False, extended=False):
+    D,O=pm.menus(); did=np.flatnonzero((D[:,0]>= (3e-7 if extended else 1e-6)) & (D[:,1]<= (0.99 if extended else .8)));oid=np.flatnonzero(O[:,1]>=3)
     D,O=D[did],O[oid]
     aa=[a for a in pm.ARCH if a[1]-a[0]>=1]
     nom={};worst={};lc={};c={};gates={}
