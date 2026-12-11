@@ -29,15 +29,18 @@ results = []
 printed_values = []
 
 
-def check(name, computed, printed):
+def check(name, computed, printed, in_text=True):
     """printed: the value as printed in the manuscript (a string such as "16.52"
-    or "35588"), or an exact number for a count that the text does not print."""
+    or "35588"), or an exact number for a count that the text does not print.
+    in_text=False keeps the rounding check for a value that the archived records
+    report but the current manuscript does not print."""
     if isinstance(printed, str):
         value = float(printed.replace(",", ""))
         decimals = len(printed.split(".")[1]) if "." in printed else 0
         is_count = decimals == 0 and float(computed).is_integer()
         atol = 0.0 if is_count else 0.5 * 10.0 ** -decimals + 1e-12
-        printed_values.append((name, printed))
+        if in_text:
+            printed_values.append((name, printed))
     else:
         value, atol = float(printed), 0.0
     ok = math.isclose(float(computed), value, rel_tol=0.0, abs_tol=atol)
@@ -125,8 +128,8 @@ check("active threshold 94.7%", 100 * act.max_BQ.min(), "94.7")
 check("design-first range 25.3 pp", 100 * act.D_first_range.max(), "25.3")
 check("operations-first range 24.2 pp", 100 * act.O_first_range.max(), "24.2")
 ex = q[np.isclose(q.qcap, 0.44) & np.isclose(q.audit, 1) & np.isclose(q.target, 1e-3)].iloc[0]
-check("example DQO 24.21%", 100 * ex.prem_DQO, "24.21")
-check("example DOQ 2.62%", 100 * ex.prem_DOQ, "2.62")
+check("example DQO 24.21%", 100 * ex.prem_DQO, "24.21", in_text=False)
+check("example DOQ 2.62%", 100 * ex.prem_DOQ, "2.62", in_text=False)
 
 b = pd.read_csv(D / "benchmarks.csv")
 ideal, real = b[b.case.str.startswith("independent")], b[b.case.str.startswith("with")]
@@ -162,12 +165,12 @@ check("joint shorter interval", (j3.DOQ_partial < j3.least_partial).sum(), "63")
 check("joint higher rate", (j3.DOQ_lambda > j3.least_lambda).sum(), "48")
 check("joint higher trips", (j3.DOQ_str > j3.least_str + 1e-12).sum(), "52")
 check("joint lower PFD", (j3.DOQ_pfd < j3.least_pfd).sum(), "30")
-check("joint median D-first 1e-4", 100 * j4.DOQ_premium.median(), "7.79")
+check("joint median D-first 1e-4", 100 * j4.DOQ_premium.median(), "7.79", in_text=False)
 check("joint O-first lower at 1e-4", (j4.O_first_min < j4.D_first_min - 1e-12).sum(), "62")
 check("joint empty at 1e-5", j5.W0.isna().sum(), "19")
 check("joint 2oo4-D at 1e-5", (j5.least_vote == "2oo4-D").sum(), "32")
 check("joint 2oo4 at 1e-5", (j5.least_vote == "2oo4").sum(), "9")
-check("joint median D-first 1e-5", 100 * j5.DOQ_premium.median(), "0.71")
+check("joint median D-first 1e-5", 100 * j5.DOQ_premium.median(), "0.71", in_text=False)
 try:
     from scipy.stats import spearmanr
     check("rank correlation test charge", spearmanr(j3.test, j3.DOQ_premium)[0], "0.43")
@@ -221,6 +224,82 @@ bc_ = ct.iloc[(ct.cost - 33644.357).abs().argsort().iloc[0]]
 check("binding-cap worst PFD 94.8% of ceiling", 100 * bc_.pfd / 9e-4, "94.8")
 check("binding-cap spurious trips 0.0028 per year", bc_["str"], "0.0028")
 check("binding-cap channel reliability 0.778", bc_.channel_R1y, "0.778")
+
+# Article Table 3 (competitor extract), Fig. 3 text, Fig. 4c, Fig. 7, Fig. 8 and Table 7
+c3 = at(c, 1e-3).set_index("architecture")
+for v, cov, surv, tests, pfd, peak, cost, ratio in (("2oo3", "60", "12", "3", "90.4", "43.69", "31.526", "1.000"),
+                                                   ("2oo4", "30", "12", "4", "82.0", "48.69", "35.715", "1.133"),
+                                                   ("3oo4", "60", "6", "8", "93.3", "49.92", "37.161", "1.179")):
+    r = c3.loc[v]
+    check(f"Table 3 {v} coverage", 100 * r.DC, cov)
+    check(f"Table 3 {v} surveillance months", r.surveillance_months, surv)
+    check(f"Table 3 {v} channel tests per year", r.channel_tests_per_year, tests)
+    check(f"Table 3 {v} worst PFD / 0.90p", 100 * (1 - r.m_pfd), pfd)
+    check(f"Table 3 {v} peak utilisation", 100 * r.peak, peak)
+    check(f"Table 3 {v} annual cost", r.cost / 1e3, cost)
+    check(f"Table 3 {v} cost relative to 2oo3", r.cost / c3.loc["2oo3", "cost"], ratio)
+    check(f"Table 3 {v} base rate 3e-6", r.lambda_class * 1e6, 3)
+    check(f"Table 3 {v} partial 12 months", r.partial_months, 12)
+    check(f"Table 3 {v} full 2 years", r.full_years, 2)
+check("2oo4 peak rise 5.0 pp", 100 * (c3.loc["2oo4", "peak"] - c3.loc["2oo3", "peak"]), "5.0")
+check("3oo4 peak rise 6.2 pp", 100 * (c3.loc["3oo4", "peak"] - c3.loc["2oo3", "peak"]), "6.2")
+mx = alt.loc["max_min_margin"]
+lc = alt.loc["least_cost"]
+check("max-margin profile keeps the least-cost base rate", mx.lambda_class, lc.lambda_class)
+check("max-margin profile keeps the partial interval", mx.partial_months, lc.partial_months)
+check("max-margin profile keeps the full interval", mx.full_years, lc.full_years)
+check("max-margin coverage 80%", 100 * mx.DC, "80")
+check("max-margin profile adds enhanced common-cause controls", mx.CCF_control, 1)
+check("least-cost profile has standard common-cause controls", lc.CCF_control, 0)
+check("qualification sets the least-cost peak", lc.peak, lc.B_Q)
+check("qualification sets the max-margin peak", mx.peak, mx.B_Q)
+cal = {"least cost": (12, 2), "design first": (3, 1), "binding cap": (6, 1)}
+for name, (pm_, fy) in cal.items():
+    full = 24 // (12 * fy)
+    partial = 24 // pm_ - full
+    print(f"calendar {name}: {partial} partial + {full} full over two years")
+check("calendar least cost 1 partial", 24 // 12 - 24 // 24, "1")
+check("calendar design first 6 partial", 24 // 3 - 24 // 12, "6")
+check("calendar binding cap 2 partial", 24 // 6 - 24 // 12, "2")
+check("calendar extra proof tests over three channels", 3 * ((24 // 3) - (24 // 12)), "18")
+eb = pd.read_csv(D / "exact_budget.csv")
+row = eb[np.isclose(eb.allowance_pct, 6.7190, atol=5e-5)].iloc[0]
+prev = eb[eb.allowance_pct < row.allowance_pct].iloc[-1]
+check("sweep six-month threshold 6.7190%", row.allowance_pct, "6.7190")
+check("sweep six-month interval", row.partial_months, "6")
+check("sweep sequential peak before 43.75%", prev.peak_pct, "43.75")
+check("sweep sequential peak after 45.13%", row.peak_pct, "45.13")
+check("sweep rise 1.38 pp", row.peak_pct - prev.peak_pct, "1.38")
+check("sweep central minimax 43.59%", row.central_pct, "43.59")
+check("sweep thresholds", len(eb), "7")
+sw = pd.read_csv(D / "screening_sobol_winners.csv")
+central = {1e-2: "2oo3", 1e-3: "2oo3", 1e-4: "2oo3", 1e-5: "2oo4-D"}
+for p_, any_pass, wins in ((1e-2, "32", "31"), (1e-3, "28", "28"), (1e-4, "28", "12"), (1e-5, "11", "11")):
+    g_ = sw[np.isclose(sw.target, p_)].winner
+    check(f"local draws at {p_:g}", len(g_), "32")
+    check(f"local any retained candidate passes at {p_:g}", g_.ne("none").sum(), any_pass)
+check("local central wins at 1e-3", (sw[np.isclose(sw.target, 1e-3)].winner == "2oo3").sum(), "21")
+check("local central wins at 1e-4", (sw[np.isclose(sw.target, 1e-4)].winner == "2oo3").sum(), "12")
+check("local central wins at 1e-2", (sw[np.isclose(sw.target, 1e-2)].winner == "2oo3").sum(), "31")
+check("local central wins at 1e-5", (sw[np.isclose(sw.target, 1e-5)].winner == "2oo4-D").sum(), "11")
+check("local none passes at 1e-5", (sw[np.isclose(sw.target, 1e-5)].winner == "none").sum(), "21")
+se = pd.read_csv(D / "sensitivity.csv").set_index(["case", "capacity_scale"])
+base = se.loc[("baseline", 1.0)]
+for lab, r_, w0, ws, eps in (("reference", base, "31.526", "36.735", "16.52"),
+                             ("test x0.5", se[se.index.get_level_values(0).str.fullmatch("test_price")].iloc[0], "30.401", "32.985", "8.50"),
+                             ("test x2", se[se.index.get_level_values(0).str.fullmatch("test_price")].iloc[1], "33.776", "44.235", "30.97")):
+    check(f"Table 7 1e-3 {lab} W0", r_.W0 / 1e3, w0)
+    check(f"Table 7 1e-3 {lab} Ws", r_.seq_cost / 1e3, ws)
+    check(f"Table 7 1e-3 {lab} premium", 100 * r_.epsilon, eps)
+pr = pd.read_csv(D / "preferences.csv")
+pr4 = at(pr, 1e-4).set_index(["preference", "budget"])
+check("Table 7 1e-4 reference Ws", pr4.loc[("lexicographic", "final"), "cost"] / 1e3, "39.572")
+check("Table 7 1e-4 reference premium", pr4.loc[("lexicographic", "final"), "premium_pct"], "9.02")
+check("Table 7 1e-4 hours priority Ws", pr4.loc[("hours only", "final"), "cost"] / 1e3, "40.804")
+check("Table 7 1e-4 hours priority premium", pr4.loc[("hours only", "final"), "premium_pct"], "12.41")
+check("Table 7 1e-4 hours priority under binding cap", pr4.loc[("hours only", "binding"), "premium_pct"], "9.02")
+check("Table 7 1e-4 W0 36.299", pr4.loc[("hours only", "final"), "cost"] / (1 + pr4.loc[("hours only", "final"), "premium_pct"] / 100) / 1e3, "36.299")
+check("four-leaf case premium 22.22%", 100 * (11 / 9 - 1), "22.22")
 
 if "--manuscript" in sys.argv:
     ms = Path(sys.argv[sys.argv.index("--manuscript") + 1])

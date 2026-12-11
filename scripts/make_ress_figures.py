@@ -1,11 +1,11 @@
-"""Draw the fourteen manuscript figures from the GAME-SIS outputs in data/.
+"""Draw the fifteen manuscript figures from the GAME-SIS outputs in data/.
 
 Usage (from the GAME_SIS_Codebase folder, or pass its path):
     python make_ress_figures.py [path/to/GAME_SIS_Codebase] [output_folder]
 
-Reads data/*.csv only and writes figures/fig01.pdf ... fig14.pdf (vector PDF,
+Reads data/*.csv only and writes figures/fig01.pdf ... fig15.pdf (vector PDF,
 Type 42 fonts). Widths follow Elsevier double-column pages: 7.0 in for
-full-width figures, 3.5 in for the single-column Figs. 2 and 8. Smallest text
+full-width figures, 3.5 in for the single-column fig08 and fig15. Smallest text
 is 7 pt at the printed size. Colours are colour-vision safe (Okabe-Ito / Tol)
 and each policy and department keeps one colour across all figures.
 """
@@ -146,6 +146,7 @@ ax.spines["left"].set_visible(False)
 ax.tick_params(axis="y", length=0)
 ax.spines["bottom"].set_bounds(0, 24)
 ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=7, handletextpad=0.3, borderaxespad=0.1)
+letter(ax, "c", -0.13)
 save(fig, "fig03")
 
 # Fig. 4 - two orders of calculation
@@ -473,4 +474,31 @@ letter(a, "a")
 letter(b, "b", -0.22)
 save(fig, "fig14")
 
-print(f"wrote 14 figures to {OUT}")
+# Fig. 15 - local survival of the retained candidates
+s = read("screening_sobol_winners")
+central = {1e-2: "2oo3", 1e-3: "2oo3", 1e-4: "2oo3", 1e-5: "2oo4-D"}
+rows = []
+for p in T[:4]:
+    g = s[np.isclose(s.target, p)].winner
+    rows.append((int(g.eq(central[p]).sum()), int((g.ne("none") & g.ne(central[p])).sum()), int(g.eq("none").sum())))
+rows = np.array(rows)
+fig, ax = plt.subplots(figsize=(NARROW, 2.25), layout="constrained")
+yb = np.arange(3, -1, -1)
+cols = [C["passes"], "#9AAFC7", C["light"]]
+labs = ["central architecture wins", "another retained candidate", "none passes"]
+left = np.zeros(4)
+for k in range(3):
+    ax.barh(yb, rows[:, k], 0.55, left=left, color=cols[k], label=labs[k], zorder=3)
+    for y_, l_, v in zip(yb, left, rows[:, k]):
+        if v >= 2:
+            ax.text(l_ + v / 2, y_, str(v), ha="center", va="center", fontsize=7, color="white" if k == 0 else C["ink"])
+    left += rows[:, k]
+ax.set(yticks=yb, yticklabels=TL[:4], xticks=[0, 8, 16, 24, 32], xlim=(0, 32), ylim=(-0.5, 3.5),
+       ylabel="PFD target $p$", xlabel="Local Sobol draws (of 32)")
+ax.set_title("Survival falls sharply at $10^{-5}$")
+ax.tick_params(axis="y", length=0)
+ax.spines["left"].set_visible(False)
+ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.32), ncol=2, fontsize=7, handlelength=1.0, columnspacing=0.8)
+save(fig, "fig15")
+
+print(f"wrote 15 figures to {OUT}")
