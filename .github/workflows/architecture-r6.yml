@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sil: [4]
+        sil: [3]
     runs-on: ubuntu-latest
     timeout-minutes: 355
     env:
@@ -27,13 +27,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
-      - name: Recover the completed SIL 4 checkpoint
+      - name: Recover the completed SIL 3 checkpoint
         uses: actions/download-artifact@v4
         with:
-          name: coupled-sil4
+          name: coupled-sil3
           run-id: 48816029563
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: results/r6/sil4
+          path: results/r6/sil3
       - name: Check transition and reward composition
         run: python scripts/r6/check_stable_expm.py
       - name: Classify coupled domain and architecture scenarios
