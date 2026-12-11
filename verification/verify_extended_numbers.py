@@ -301,6 +301,11 @@ check("Table 7 1e-4 hours priority under binding cap", pr4.loc[("hours only", "b
 check("Table 7 1e-4 W0 36.299", pr4.loc[("hours only", "final"), "cost"] / (1 + pr4.loc[("hours only", "final"), "premium_pct"] / 100) / 1e3, "36.299")
 check("four-leaf case premium 22.22%", 100 * (11 / 9 - 1), "22.22")
 
+# Fig. 1b: the screen at 1e-3 counted as profiles (figure labels, not printed in the text)
+check("Fig. 1b profiles before screening", 2 * g.loc[1e-3, "physical"], "414720")
+check("Fig. 1b PFD-admissible profiles", 2 * g.loc[1e-3, "pfd_admissible"], "211928", in_text=False)
+check("Fig. 1b profiles meeting all six limits", g.loc[1e-3, "profiles_with_q"], "35608", in_text=False)
+
 if "--manuscript" in sys.argv:
     ms = Path(sys.argv[sys.argv.index("--manuscript") + 1])
     names = ["frontmatter.tex", "body.tex", "main_body.tex", "supplement_body.tex"]

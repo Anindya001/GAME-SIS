@@ -81,25 +81,100 @@ lk = read("results_lookup")
 w = lk[lk.target.eq(0.001)].set_index("policy")
 b0, b1 = w.loc["Least cost"], w.loc["Final check"]
 
-# Fig. 1 - decision structure
-fig, ax = blank(WIDE, 2.45)
-node(ax, 0.50, 0.855, 0.40, 0.22, "Owner", "selects the vote; sets the PFD allocation $p$\nand when the common budget is checked", C["ink"])
-xs = [0.17, 0.50, 0.83]
-for x, t, b, k in zip(xs, ["Design", "Operations", "Qualification"],
-                      ["base rate, diagnostic coverage,\ncommon-cause controls, design hours",
-                       "surveillance, partial and full\nproof tests, repair provisions",
-                       "manual or automation-assisted\nevidence workflow"], ["design", "operations", "qualification"]):
-    node(ax, x, 0.51, 0.29, 0.23, t, b, C[k])
-    arr(ax, (0.5, 0.745), (x, 0.625), C["grey"], 0.8)
-arr(ax, (0.315, 0.51), (0.355, 0.51), C["ink"])
-arr(ax, (0.645, 0.51), (0.685, 0.51), C["ink"])
-for xx, txt in [(0.335, "hardware bounds the\nfeasible test interval"), (0.665, "hardware and tests set\nthe evidence workload")]:
-    ax.text(xx, 0.31, txt, ha="center", va="center", fontsize=7.5, color=C["ink"])
-    ax.plot([xx, xx], [0.395, 0.495], color=C["grey"], lw=0.6, ls=":")
-ax.add_patch(FancyBboxPatch((0.04, 0.02), 0.92, 0.17, boxstyle="round,pad=0.004,rounding_size=0.01", lw=0, fc=C["pale"]))
-ax.text(0.5, 0.105, "Shared PFD, RAMS and capacity limits apply to every action. A commitment by one department\n"
-        "changes the continuations that remain admissible for the departments that follow it.",
-        ha="center", va="center", fontsize=7.5, linespacing=1.3)
+# Fig. 1 - decision structure, screening funnel and premium by decision rule at p = 1e-3
+fig = plt.figure(figsize=(WIDE, 4.3))
+ax = fig.add_axes([0.0, 0.535, 1.0, 0.445])
+ax.set(xlim=(0, 1), ylim=(0, 1))
+ax.axis("off")
+
+
+def box(x, y, wd, ht, title, body, col, lw=1.0):
+    ax.add_patch(plt.Rectangle((x - wd / 2, y - ht / 2), wd, ht, lw=lw, ec=col, fc="white", zorder=3))
+    ax.text(x, y + ht * 0.25, title, ha="center", va="center", fontsize=9, color=col, weight="bold", zorder=4)
+    ax.text(x, y - ht * 0.17, body, ha="center", va="center", fontsize=7, color=C["ink"], zorder=4, linespacing=1.2)
+
+
+def gate(x, y, label, col):
+    ax.add_patch(plt.Polygon([(x, y + 0.07), (x + 0.022, y), (x, y - 0.07), (x - 0.022, y)], closed=True,
+                             fc=col, ec=col, zorder=4))
+    ax.text(x, y - 0.095, label, ha="center", va="top", fontsize=7, color=col, linespacing=1.15)
+
+
+yb, hb = 0.60, 0.30
+box(0.055, yb, 0.11, hb, "Owner", "vote $a$, PFD\nallocation $p$,\nallowance $\\epsilon$", C["ink"])
+box(0.29, yb, 0.16, hb, "Design $d$", "60 actions: base rate $\\lambda$,\ncoverage $c$, common-\ncause controls", C["design"])
+box(0.50, yb, 0.17, hb, "Operations $o$", "288 actions: surveillance,\npartial and full test\nintervals, repair", C["operations"])
+box(0.705, yb, 0.15, hb, "Qualification $q$", "2 workflows:\nmanual or\nautomation-assisted", C["qualification"])
+box(0.935, yb, 0.13, hb, "Proposal $x^s$", "compared with the\ncentral optimum:\npremium $\\epsilon_{\\min}$", C["ink"])
+for a_, b_ in ((0.11, 0.21), (0.37, 0.415), (0.585, 0.63), (0.78, 0.87)):
+    arr(ax, (a_, yb), (b_, yb), C["ink"], 1.0)
+gate(0.16, yb, "binding cap:\nprune\n$W>(1+\\epsilon)W_0$", C["binding"])
+gate(0.825, yb, "final check:\n$W\\leq(1+\\epsilon)W_0$?", C["final"])
+# physical couplings
+ax.add_patch(FancyArrowPatch((0.30, yb + hb / 2), (0.49, yb + hb / 2), connectionstyle="arc3,rad=-0.38",
+                             arrowstyle="-|>", mutation_scale=7, color=C["grey"], lw=0.8, ls=(0, (3, 2)), zorder=2))
+ax.text(0.395, 0.905, "$\\lambda$ and $c$ bound the\nadmissible test interval", ha="center", va="bottom", fontsize=7, color=C["grey"], linespacing=1.15)
+ax.add_patch(FancyArrowPatch((0.51, yb + hb / 2), (0.70, yb + hb / 2), connectionstyle="arc3,rad=-0.38",
+                             arrowstyle="-|>", mutation_scale=7, color=C["grey"], lw=0.8, ls=(0, (3, 2)), zorder=2))
+ax.text(0.605, 0.905, "hardware and tests set\nthe evidence hours", ha="center", va="bottom", fontsize=7, color=C["grey"], linespacing=1.15)
+# shared screen
+ax.add_patch(plt.Rectangle((0.235, 0.03), 0.535, 0.25, lw=0.6, ec=C["grey"], fc=C["pale"], zorder=1))
+ax.text(0.5025, 0.215, "Shared admissible set (Definition 1): all nine scenarios, every department", ha="center", va="center",
+        fontsize=7, color=C["ink"], weight="bold")
+ax.text(0.5025, 0.10, "$P_{\\mathrm{scr}}\\leq0.90p$, $A\\geq0.999$, $R_{\\mathrm{NT}}\\geq0.99$, $\\nu_{\\mathrm{spur}}\\leq0.01$/yr, "
+        "$\\nu_L\\leq0.001$/yr, $M(24\\,\\mathrm{h})\\geq0.45$, $B_i\\leq1$", ha="center", va="center", fontsize=7, color=C["ink"])
+for xx in (0.29, 0.50, 0.705):
+    ax.plot([xx, xx], [0.28, yb - hb / 2], color=C["grey"], lw=0.6, ls=":", zorder=0)
+fig.text(0.005, 0.985, "a", fontsize=10, weight="bold", va="top", ha="left")
+
+# b - screening funnel at 1e-3, counted as profiles (two qualification workflows per configuration)
+g3 = read("architecture_funnel")
+g3 = g3[np.isclose(g3.target, 1e-3)].sum(numeric_only=True)
+stages = [("Before screening", 2 * g3.physical), ("PFD within $0.90p$", 2 * g3.pfd_admissible),
+          ("All six limits", g3.profiles_with_q), ("Departmental capacities", g3.admitted),
+          ("Within $1.10W_0$", g3.competitive)]
+bx = fig.add_axes([0.215, 0.1, 0.285, 0.33])
+yy = np.arange(len(stages))[::-1]
+for (lab, n), y_ in zip(stages, yy):
+    bx.plot([1e2, n], [y_, y_], color=C["light"], lw=1.2, zorder=1)
+    bx.scatter(n, y_, s=22, color=C["passes"], zorder=3)
+    bx.text(n * 1.45, y_, f"{int(n):,}", va="center", ha="left", fontsize=7)
+bx.set_xscale("log")
+bx.set(yticks=yy, yticklabels=[s_[0] for s_ in stages], xlim=(1e2, 6e6), ylim=(-0.6, len(stages) - 0.4),
+       xlabel="Profiles at $p=10^{-3}$")
+bx.xaxis.set_major_locator(LogLocator(base=10, numticks=6))
+bx.xaxis.set_major_formatter(FuncFormatter(lambda v, _: {1e2: "100", 1e3: "1k", 1e4: "10k", 1e5: "100k", 1e6: "1M"}.get(v, "")))
+bx.tick_params(axis="y", length=0)
+bx.spines["left"].set_visible(False)
+bx.set_title("Non-PFD limits remove most profiles")
+fig.text(0.005, 0.475, "b", fontsize=10, weight="bold", va="top", ha="left")
+
+# c - premium over W0 by decision rule at 1e-3
+cx = fig.add_axes([0.70, 0.1, 0.285, 0.33])
+lk3 = lk[np.isclose(lk.target, 1e-3)].set_index("policy")
+W03 = float(lk3.loc["Least cost", "cost"])
+od = read("orders")
+of3 = float(od[np.isclose(od.target, 1e-3) & od.order.eq("ODQ")].cost.iloc[0])
+rules = [("Central minimax", lk3.loc["Central minimax", "cost"], C["minimax"]),
+         ("Operations first", of3, C["operations"]),
+         ("Design first,\nbinding cap", lk3.loc["Binding cap", "cost"], C["binding"]),
+         ("Design first,\nfinal check", lk3.loc["Final check", "cost"], C["final"])]
+yc = np.arange(len(rules))[::-1]
+cx.axvspan(10, 20, color="#FBE3D6", lw=0, zorder=0)
+cx.axvline(10, color=C["ink"], lw=0.7, ls="--", zorder=1)
+for (lab, cost, col), y_ in zip(rules, yc):
+    v = 100 * (cost / W03 - 1)
+    cx.plot([0, v], [y_, y_], color=col, lw=1.2, zorder=2)
+    cx.scatter(v, y_, s=26, color=col, zorder=3)
+    cx.text(max(v, 1.3), y_ + 0.2, f"{v:.2f}%", va="bottom", ha="center", fontsize=7,
+            color=C["ink"] if lab == "Central minimax" else col, weight="bold" if v > 10 else "normal")
+cx.set(yticks=yc, yticklabels=[r_[0] for r_ in rules], xlim=(0, 20), ylim=(-0.6, len(rules) - 0.4),
+       xlabel="Premium over the least cost $W_0$ (%)")
+cx.text(10.4, len(rules) - 0.55, "beyond the 10%\nallowance", fontsize=7, va="top", ha="left", color=C["ink"])
+cx.tick_params(axis="y", length=0)
+cx.spines["left"].set_visible(False)
+cx.set_title("Design first exceeds the allowance")
+fig.text(0.545, 0.475, "c", fontsize=10, weight="bold", va="top", ha="left")
 save(fig, "fig01")
 
 # Fig. 2 - use of the applicable limits and dependability margins
