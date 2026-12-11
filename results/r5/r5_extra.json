@@ -1,0 +1,222 @@
+{
+ "sil3_operations_first_quadratic": {
+  "ref_B": [
+   0.4565428211319435,
+   0.15855711820486248,
+   0.5309714261553372
+  ],
+  "no_transfer_candidates": 11,
+  "no_transfer_admissible": false,
+  "prop1_candidates": 2558,
+  "first_admissible": 0
+ },
+ "sil3_operations_first_exponential": {
+  "ref_B": [
+   0.4735739761359447,
+   0.15855711820486248,
+   0.5309714261553372
+  ],
+  "no_transfer_candidates": 10,
+  "no_transfer_admissible": false,
+  "prop1_candidates": 2965,
+  "first_admissible": "first admissible at rank 2846",
+  "agreement": {
+   "arch": "2oo3",
+   "D_id": 62,
+   "O_id": 39,
+   "Q_id": 1,
+   "cost": 38735.095827027595,
+   "DC": 0.9,
+   "rate": 3e-06,
+   "modular": 0.0,
+   "surveillance_m": 6.0,
+   "partial_PTI_m": 6.0,
+   "full_PTI_y": 1.0
+  },
+  "transfers": [
+   2339.3145814427953,
+   -2808.0502717590134,
+   468.7356903162181
+  ],
+  "post_B": [
+   0.4725128251779915,
+   0.15762861111665347,
+   0.5297334167043919
+  ],
+  "deviations": {
+   "development": null,
+   "operations": null,
+   "qualification": null
+  },
+  "stable": true
+ },
+ "sil4_counts_quadratic": {
+  "gated_physical": 20120,
+  "admissible_physical": 1436,
+  "admitted_profiles": 1872,
+  "families": {
+   "2oo3": {
+    "profiles": 48,
+    "physical": 24
+   },
+   "2oo4": {
+    "profiles": 384,
+    "physical": 192
+   },
+   "3oo4": {
+    "profiles": 32,
+    "physical": 16
+   },
+   "2oo4-M": {
+    "profiles": 368,
+    "physical": 192
+   },
+   "2oo3-D": {
+    "profiles": 8,
+    "physical": 8
+   },
+   "2oo4-D": {
+    "profiles": 544,
+    "physical": 516
+   },
+   "2oo4-M-D": {
+    "profiles": 488,
+    "physical": 488
+   }
+  }
+ },
+ "sil4_counts_exponential": {
+  "gated_physical": 9472,
+  "admissible_physical": 376,
+  "admitted_profiles": 660,
+  "families": {
+   "2oo4": {
+    "profiles": 256,
+    "physical": 128
+   },
+   "2oo4-M": {
+    "profiles": 256,
+    "physical": 128
+   },
+   "2oo4-D": {
+    "profiles": 108,
+    "physical": 80
+   },
+   "2oo4-M-D": {
+    "profiles": 40,
+    "physical": 40
+   }
+  }
+ },
+ "test_quality_corners": {
+  "SIL3_least_cost": {
+   "arch": "2oo3",
+   "D_id": 38,
+   "O_id": 279,
+   "corners": {
+    "nominal": {
+     "worst": 8.268917281928267e-05,
+     "ratio_to_ceiling": 0.9187685868809184
+    },
+    "full detection 98%": {
+     "worst": 8.284073278126073e-05,
+     "ratio_to_ceiling": 0.9204525864584525
+    },
+    "full detection 99.9%": {
+     "worst": 8.259257252998773e-05,
+     "ratio_to_ceiling": 0.917695250333197
+    },
+    "reinstatement 1e-5": {
+     "worst": 8.08075031806066e-05,
+     "ratio_to_ceiling": 0.8978611464511843
+    },
+    "reinstatement 1e-3": {
+     "worst": 0.0001313806145337085,
+     "ratio_to_ceiling": 1.4597846059300945
+    }
+   }
+  },
+  "SIL3_minimax": {
+   "arch": "2oo3",
+   "D_id": 63,
+   "O_id": 37,
+   "corners": {
+    "nominal": {
+     "worst": 7.919920814246557e-05,
+     "ratio_to_ceiling": 0.8799912015829507
+    },
+    "full detection 98%": {
+     "worst": 7.937328303108811e-05,
+     "ratio_to_ceiling": 0.88192536701209
+    },
+    "full detection 99.9%": {
+     "worst": 7.907947796502896e-05,
+     "ratio_to_ceiling": 0.8786608662780995
+    },
+    "reinstatement 1e-5": {
+     "worst": 7.80552285863857e-05,
+     "ratio_to_ceiling": 0.8672803176265077
+    },
+    "reinstatement 1e-3": {
+     "worst": 9.742686917297307e-05,
+     "ratio_to_ceiling": 1.0825207685885896
+    }
+   }
+  },
+  "SIL4_least_cost": {
+   "arch": "2oo4",
+   "D_id": 15,
+   "O_id": 69,
+   "corners": {
+    "nominal": {
+     "worst": 8.841732208531727e-06,
+     "ratio_to_ceiling": 0.9824146898368585
+    },
+    "full detection 98%": {
+     "worst": 8.84238672650975e-06,
+     "ratio_to_ceiling": 0.9824874140566388
+    },
+    "full detection 99.9%": {
+     "worst": 8.841502099505055e-06,
+     "ratio_to_ceiling": 0.9823891221672283
+    },
+    "reinstatement 1e-5": {
+     "worst": 8.841402643527058e-06,
+     "ratio_to_ceiling": 0.9823780715030064
+    },
+    "reinstatement 1e-3": {
+     "worst": 8.874622192825155e-06,
+     "ratio_to_ceiling": 0.9860691325361283
+    }
+   }
+  },
+  "SIL4_minimax": {
+   "arch": "2oo4",
+   "D_id": 15,
+   "O_id": 69,
+   "corners": {
+    "nominal": {
+     "worst": 8.841732208531727e-06,
+     "ratio_to_ceiling": 0.9824146898368585
+    },
+    "full detection 98%": {
+     "worst": 8.84238672650975e-06,
+     "ratio_to_ceiling": 0.9824874140566388
+    },
+    "full detection 99.9%": {
+     "worst": 8.841502099505055e-06,
+     "ratio_to_ceiling": 0.9823891221672283
+    },
+    "reinstatement 1e-5": {
+     "worst": 8.841402643527058e-06,
+     "ratio_to_ceiling": 0.9823780715030064
+    },
+    "reinstatement 1e-3": {
+     "worst": 8.874622192825155e-06,
+     "ratio_to_ceiling": 0.9860691325361283
+    }
+   }
+  }
+ },
+ "seconds": 1769.9468240737915
+}

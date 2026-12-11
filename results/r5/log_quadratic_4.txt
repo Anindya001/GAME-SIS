@@ -1,0 +1,18 @@
+[     19s] quadratic SIL4: gated profiles 35860 physical 20120
+[   1264s] quadratic SIL4: least cost ('2oo4', 49804.52) checked 8977
+[   1264s] quadratic SIL4: minimax ('2oo4', 0.6485) checked 7451
+[   1265s] quadratic SIL4: family 2oo3 52022.79 checked 2042
+[   1302s] quadratic SIL4: family 2oo4 49804.52 checked 3769
+[   1637s] quadratic SIL4: family 3oo4 57815.21 checked 1857
+[   1637s] quadratic SIL4: family 2oo4-M 52079.09 checked 3633
+[   1648s] quadratic SIL4: family 2oo3-D 70051.87 checked 1561
+[   2348s] quadratic SIL4: family 2oo4-D 60734.8 checked 2520
+[   2350s] quadratic SIL4: family 2oo4-M-D 63031.44 checked 2460
+[   2351s] quadratic SIL4: design_first manuscript ('2oo4', 49870.34)
+[   2351s] quadratic SIL4: design_first cost_first ('2oo4', 49870.34)
+[   2550s] quadratic SIL4: operations_first manuscript ('2oo4', 49870.34)
+[   2550s] quadratic SIL4: operations_first cost_first ('2oo4', 49870.34)
+[   2550s] quadratic SIL4: bargain vs design_first_manuscript candidates 8995 admissible 2 stable False
+[   2550s] quadratic SIL4: bargain vs operations_first_manuscript candidates 8995 admissible 2 stable False
+[   2550s] quadratic SIL4: bargain vs design_first_cost_first candidates 8995 admissible 2 stable False
+[   2550s] quadratic SIL4: done

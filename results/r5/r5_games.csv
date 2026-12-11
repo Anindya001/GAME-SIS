@@ -1,0 +1,7 @@
+law,SIL,disagreement,strict_without_transfers,prop1_candidates,strict_with_transfers,agreement,arch,cost_kCU,DC,modular,surveillance_m,partial_PTI_m,transfer_dev,transfer_ops,transfer_qual,before,after,stable
+quadratic,3,design_first,722 gated candidates; none admissible,2854,0,no,,,,,,,,,,,,
+quadratic,4,design_first,0,8995,2,yes,2oo4,49.805,0.9,1.0,6.0,12.0,-275.28,90.08,185.2,58.64 / 24.21 / 65.54,58.58 / 24.16 / 65.47,False
+quadratic,4,operations_first,0,8995,2,yes,2oo4,49.805,0.9,1.0,6.0,12.0,-275.28,90.08,185.2,58.64 / 24.21 / 65.54,58.58 / 24.16 / 65.47,False
+exponential,3,design_first,613 gated candidates; none admissible,2682,0,no,,,,,,,,,,,,
+exponential,4,design_first,0,6285,0,no,,,,,,,,,,,,
+exponential,4,operations_first,0,6285,0,no,,,,,,,,,,,,

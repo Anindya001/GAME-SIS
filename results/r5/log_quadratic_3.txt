@@ -1,0 +1,9 @@
+[     21s] quadratic SIL3: gated profiles 85918 physical 46040
+[     21s] quadratic SIL3: least cost ('2oo3', 38250.43) checked 2559
+[     21s] quadratic SIL3: minimax ('2oo3', 0.5094) checked 2275
+[     21s] quadratic SIL3: design_first manuscript ('2oo3', 38531.09)
+[     21s] quadratic SIL3: design_first cost_first ('2oo3', 38531.09)
+[     22s] quadratic SIL3: bargain vs design_first_manuscript candidates 2854 admissible 0 stable None
+[     22s] quadratic SIL3: bargain vs design_first_cost_first candidates 2854 admissible 0 stable None
+[   1308s] quadratic SIL3: operations_first manuscript ('2oo3', 38250.43)
+[   1308s] quadratic SIL3: done

@@ -1,0 +1,15 @@
+[     25s] exponential SIL4: gated profiles 18476 physical 9472
+[     25s] exponential SIL4: least cost ('2oo4', 51927.36) checked 6318
+[     26s] exponential SIL4: minimax ('2oo4', 0.6554) checked 5376
+[     26s] exponential SIL4: family 2oo4 51927.36 checked 3238
+[     26s] exponential SIL4: family 2oo4-M 54201.93 checked 3167
+[     26s] exponential SIL4: family 2oo4-D 61926.98 checked 2051
+[     26s] exponential SIL4: family 2oo4-M-D 64223.62 checked 2003
+[     26s] exponential SIL4: design_first manuscript ('2oo4', 51993.17)
+[     27s] exponential SIL4: design_first cost_first ('2oo4', 51993.17)
+[     47s] exponential SIL4: operations_first manuscript ('2oo4', 51993.17)
+[     47s] exponential SIL4: operations_first cost_first ('2oo4', 51993.17)
+[     47s] exponential SIL4: bargain vs design_first_manuscript candidates 6285 admissible 0 stable None
+[     47s] exponential SIL4: bargain vs operations_first_manuscript candidates 6285 admissible 0 stable None
+[     47s] exponential SIL4: bargain vs design_first_cost_first candidates 6285 admissible 0 stable None
+[     47s] exponential SIL4: done
