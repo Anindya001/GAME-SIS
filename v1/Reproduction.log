@@ -1,0 +1,179 @@
+Running game
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+4 quadratic 2187 {np.str_('2oo4'): 2187}
+4 exponential 2187 {np.str_('2oo4'): 2187}
+3 exponential 2187 {np.str_('2oo4'): 1611, np.str_('2oo3'): 576}
+3 quadratic 2187 {np.str_('2oo4'): 1359, np.str_('2oo3'): 828}
+3 exponential 2187 {np.str_('2oo4'): 2025, np.str_('2oo3'): 162}
+3 quadratic 2187 {np.str_('2oo4'): 1710, np.str_('2oo3'): 477}
+Running transitions
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+4 exponential 3740 events 126 direct checks
+4 quadratic 7804 events 176 direct checks
+3 exponential 13396 events 234 direct checks
+3 quadratic 17596 events 242 direct checks
+Running assess
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+loose quadratic {'case': 3, 'law': 'quadratic', 'target': 0.001, 'grid': 2187, 'best_2oo3': 477, 'best_2oo4': 1710, 'DOQ_strict': 0, 'ODQ_strict': 1800, 'ODQ_no_plan': 0, 'ODQ_change': 1800, 'ODQ_margin_0_5pp': 1800, 'DOQ_equals_best': 2187, 'gap_positive': 72, 'max_gap_pp': np.float64(4.4444444444444455)}
+loose exponential {'case': 3, 'law': 'exponential', 'target': 0.001, 'grid': 2187, 'best_2oo3': 162, 'best_2oo4': 2025, 'DOQ_strict': 0, 'ODQ_strict': 1458, 'ODQ_no_plan': 0, 'ODQ_change': 1458, 'ODQ_margin_0_5pp': 810, 'DOQ_equals_best': 2187, 'gap_positive': 72, 'max_gap_pp': np.float64(4.444444444444439)}
+3 quadratic {'case': 3, 'law': 'quadratic', 'target': 0.0001, 'grid': 2187, 'best_2oo3': 828, 'best_2oo4': 1359, 'DOQ_strict': 0, 'ODQ_strict': 0, 'ODQ_no_plan': 0, 'ODQ_change': 0, 'ODQ_margin_0_5pp': 0, 'DOQ_equals_best': 2187, 'gap_positive': 270, 'max_gap_pp': np.float64(4.444444444444434)}
+3 exponential {'case': 3, 'law': 'exponential', 'target': 0.0001, 'grid': 2187, 'best_2oo3': 576, 'best_2oo4': 1611, 'DOQ_strict': 0, 'ODQ_strict': 0, 'ODQ_no_plan': 0, 'ODQ_change': 0, 'ODQ_margin_0_5pp': 0, 'DOQ_equals_best': 2187, 'gap_positive': 189, 'max_gap_pp': np.float64(4.444444444444456)}
+4 quadratic {'case': 4, 'law': 'quadratic', 'target': 1e-05, 'grid': 2187, 'best_2oo3': 0, 'best_2oo4': 2187, 'DOQ_strict': 0, 'ODQ_strict': 0, 'ODQ_no_plan': 0, 'ODQ_change': 0, 'ODQ_margin_0_5pp': 0, 'DOQ_equals_best': 2187, 'gap_positive': 828, 'max_gap_pp': np.float64(4.444444444444451)}
+4 exponential {'case': 4, 'law': 'exponential', 'target': 1e-05, 'grid': 2187, 'best_2oo3': 0, 'best_2oo4': 2187, 'DOQ_strict': 0, 'ODQ_strict': 0, 'ODQ_no_plan': 0, 'ODQ_change': 0, 'ODQ_margin_0_5pp': 0, 'DOQ_equals_best': 2187, 'gap_positive': 999, 'max_gap_pp': np.float64(4.444444444444451)}
+Running boundaries
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+Running verify
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+3 quadratic verified
+3 exponential verified
+4 quadratic verified
+4 exponential verified
+loose quadratic verified
+loose exponential verified
+Verified 114 cases
+Running check_theorem
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+3 quadratic 64996 1283 17596 interval audit OK
+3 exponential 51708 1031 13396 interval audit OK
+4 quadratic 27392 594 7804 interval audit OK
+4 exponential 14520 265 3740 interval audit OK
+Running diagnostic
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+Checked coverage, technology, timing and costs across both laws
+Running switches
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+Running checks9
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+Checks matched, 119 equilibrium instances, 833 group comparisons
+Running candidates
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+         p          law   n  ...  all_moves  selected_2oo3  selected_2oo4
+0  0.00100    quadratic  27  ...         94             19              1
+1  0.00100  exponential  26  ...         74             16              3
+2  0.00010    quadratic  27  ...        117             23              0
+3  0.00010  exponential  26  ...         84             19              2
+4  0.00001    quadratic   9  ...         14              0              4
+5  0.00001  exponential   4  ...          4              0              2
+
+[6 rows x 7 columns]
+Running validate9
+All R9 decision checks passed.
+Running study10
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+        law  consent  deviation  separation   radius  rivals    nearest
+  quadratic 0.009779   0.002502    0.002502 0.001251   59450 2-86-165-0
+exponential 0.000044   0.002502    0.002502 0.000022   47170 2-86-165-0
+        law  f_D  settings  strict  fallback_2oo4  fallback_2oo3
+  quadratic  0.8       729     495            495            234
+  quadratic  1.0       729     603            603            126
+  quadratic  1.2       729     702            702             27
+exponential  0.8       729     729            729              0
+exponential  1.0       729     729            729              0
+exponential  1.2       729       0            729              0
+R10 bargaining, perturbation and scenario checks passed.
+Running interval11
+Common architectures and plans 73 42
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+        law  fallback_error_minutes  agreement_error_minutes  minimum_development_gain_minutes  consent  stable  possible_rivals  unique_preserved
+  quadratic                       0                        0                       7746.486098     True    True                0              True
+  quadratic                       6                        9                       7731.486098     True    True                0              True
+  quadratic                       6                       10                       7730.486098     True    True                0              True
+exponential                       0                        0                         15.774487     True    True                0              True
+exponential                       6                        9                          0.774487     True    True                0              True
+exponential                       6                       10                         -0.225513    False    True                0             False
+Running review12
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+      p         law order stage  nodes  tied_alternatives      gap  positive
+0.00100   quadratic   ODQ     Q  32292                  0 0.000100  0.000100
+0.00100   quadratic   ODQ     D    476                  0 0.007958  0.007958
+0.00100   quadratic   ODQ     O      7                  0 0.001966  0.001966
+0.00100   quadratic   ODQ     A      1                  0 0.010303  0.010303
+0.00100 exponential   ODQ     Q  24424                  0 0.000100  0.000100
+0.00100 exponential   ODQ     D    476                  0 0.005714  0.005714
+0.00100 exponential   ODQ     O      7                  0 0.002252  0.002252
+0.00100 exponential   ODQ     A      1                  0 0.025197  0.025197
+0.00010   quadratic   ODQ     Q  17772                  0 0.000279  0.000279
+0.00010   quadratic   ODQ     D    476                  0 0.007958  0.007958
+0.00010   quadratic   ODQ     O      7                  0 0.002250  0.002250
+0.00010   quadratic   ODQ     A      1                  0 0.010615  0.010615
+0.00010 exponential   ODQ     Q  12988                  0 0.000279  0.000279
+0.00010 exponential   ODQ     D    476                  0 0.005714  0.005714
+0.00010 exponential   ODQ     O      7                  0 0.002250  0.002250
+0.00010 exponential   ODQ     A      1                  0 0.006204  0.006204
+0.00001   quadratic   ODQ     Q   1292                  0 0.057370  0.057370
+0.00001   quadratic   ODQ     D    224                  0 0.023013  0.023013
+0.00001   quadratic   ODQ     O      7                  0 0.001667  0.001667
+0.00001   quadratic   ODQ     A      1                  0 0.036667  0.036667
+0.00001 exponential   ODQ     Q    376                  0 0.057370  0.057370
+0.00001 exponential   ODQ     D    104                  0 0.026667  0.026667
+0.00001 exponential   ODQ     O      4                  0 0.001667  0.001667
+0.00001 exponential   ODQ     A      1                  0 0.036667  0.036667
+      p         law order     source  before  after  friction        raw     stable    relaxed       cost    pfd_tie  unstable  lost  changed  arch  vote  cost_change  cost_arch  tie_change  tie_arch  fr_change  fr_arch  initial_cost  chosen_cost     min_cost  raw_regret  raw_peak  final_peak
+0.00100   quadratic   ODQ 4-82-277-0      28      1         4 2-86-181-0 2-86-181-0 2-86-181-0 2-86-181-0 2-86-181-0     False False    False False False        False      False       False     False      False    False  36889.922561 33969.748410 33969.748410         0.0  0.335319    0.335319
+0.00100 exponential   ODQ 4-82-277-0      11      1         4 2-86-181-0 2-86-181-0 2-86-181-0 2-86-181-0 2-86-181-0     False False    False False False        False      False       False     False      False    False  36564.681819 34240.598093 34240.598093         0.0  0.335319    0.335319
+0.00010   quadratic   ODQ 2-38-277-1       0      0         0                                                            False False    False False False        False      False       False     False      False    False  38257.637476          NaN          NaN         NaN       NaN         NaN
+0.00010 exponential   ODQ 4-30-277-1       0      0         0                                                            False False    False False False        False      False       False     False      False    False  40395.767328          NaN          NaN         NaN       NaN         NaN
+0.00001   quadratic   ODQ  4-14-69-1       0      0         0                                                            False False    False False False        False      False       False     False      False    False  49951.447579          NaN          NaN         NaN       NaN         NaN
+0.00001 exponential   ODQ  4-14-69-1       0      0         0                                                            False False    False False False        False      False       False     False      False    False  52074.282218          NaN          NaN         NaN       NaN         NaN
+119 {'unstable': 15, 'lost': 3, 'changed': 12, 'arch': 10, 'vote': 10, 'cost_change': 27, 'cost_arch': 6, 'tie_change': 0, 'tie_arch': 0, 'fr_change': 1, 'fr_arch': 0}
+89 {'unstable': 12, 'lost': 0, 'changed': 12, 'arch': 10, 'vote': 10, 'cost_change': 27, 'cost_arch': 6, 'tie_change': 0, 'tie_arch': 0, 'fr_change': 0, 'fr_arch': 0}
+387 {'selected': 89, 'unstable': 54, 'lost': 0, 'changed': 54, 'arch': 50, 'vote': 50, 'cost_change': 181, 'cost_arch': 30, 'tie_change': 0, 'tie_arch': 0, 'fr_change': 0, 'fr_arch': 0}
+DOQ 13122 0 0 {'unstable': 0, 'lost': 0, 'changed': 0, 'arch': 0, 'vote': 0, 'cost_change': 0, 'cost_arch': 0, 'tie_change': 0, 'tie_arch': 0, 'fr_change': 0, 'fr_arch': 0}
+ODQ 13122 3774 3258 {'unstable': 654, 'lost': 516, 'changed': 138, 'arch': 30, 'vote': 30, 'cost_change': 0, 'cost_arch': 0, 'tie_change': 0, 'tie_arch': 0, 'fr_change': 291, 'fr_arch': 12}
+Running validate12
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+Passed 4 1e-05 exponential
+Passed 4 1e-05 quadratic
+Passed 3 0.0001 exponential
+Passed 3 0.0001 quadratic
+Passed 3 0.001 exponential
+Passed 3 0.001 quadratic
+R12 audit passed.
+Running figures
+Decision rerun and checks complete.
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+quadratic [{'mover': 'Q', 'gap': np.float64(9.999999999993348e-05), 'path': np.float64(0.009826461357503202)}, {'mover': 'D', 'gap': np.float64(0.00795770195936557), 'path': np.float64(0.018481983059859597)}, {'mover': 'O', 'gap': np.float64(0.0019663687381001813), 'path': np.float64(0.0028794767631418125)}, {'mover': 'A', 'gap': np.float64(0.010303207935483893), 'path': np.float64(0.010303207935483893)}] 52 {'on_path': np.False_, 'mover': 'Q', 'chosen': {'id': '6-74-5-0', 'architecture': np.str_('2oo4-M'), 'D': [1e-05, 0.3, 1.0, 0.0], 'O': [1.0, 3.0, 3.0, 0.0, 1.0, 0.0, 1.0], 'Q': np.int64(0), 'w': [0.31833333333333336, 0.09456517929191731, 0.3925]}, 'other': {'id': '6-74-5-1', 'architecture': np.str_('2oo4-M'), 'D': [1e-05, 0.3, 1.0, 0.0], 'O': [1.0, 3.0, 3.0, 0.0, 1.0, 0.0, 1.0], 'Q': np.int64(1), 'w': [0.3516666666666667, 0.09589851262525063, 0.39259999999999995]}, 'delta': np.float64(5.000099999996674e-05), 'fallback': '4-82-277-0', 'changed': np.False_, 'strict': ['2-86-181-0']}
+exponential [{'mover': 'Q', 'gap': np.float64(9.999999999993348e-05), 'path': np.float64(0.009826461357503202)}, {'mover': 'D', 'gap': np.float64(0.005713880068763277), 'path': np.float64(0.017321243180074775)}, {'mover': 'O', 'gap': np.float64(0.0022519756451968645), 'path': np.float64(0.0028794767631418125)}, {'mover': 'A', 'gap': np.float64(0.025197045222025094), 'path': np.float64(0.025197045222025094)}] 52 {'on_path': np.False_, 'mover': 'Q', 'chosen': {'id': '6-74-5-0', 'architecture': np.str_('2oo4-M'), 'D': [1e-05, 0.3, 1.0, 0.0], 'O': [1.0, 3.0, 3.0, 0.0, 1.0, 0.0, 1.0], 'Q': np.int64(0), 'w': [0.30661651303746584, 0.09456517929191731, 0.3925]}, 'other': {'id': '6-74-5-1', 'architecture': np.str_('2oo4-M'), 'D': [1e-05, 0.3, 1.0, 0.0], 'O': [1.0, 3.0, 3.0, 0.0, 1.0, 0.0, 1.0], 'Q': np.int64(1), 'w': [0.33994984637079917, 0.09589851262525063, 0.39259999999999995]}, 'delta': np.float64(5.000099999996674e-05), 'fallback': '4-82-277-0', 'changed': np.False_, 'strict': ['2-86-181-0']}
+Counter({'DOQ': 10876, 'DQ': 1663, 'Q': 451, 'D': 132}) Counter({'Q': 6318, 'DQ': 5580, 'none': 531, 'D': 522, 'DOQ': 171})
+{'epsilon': 0.005, 'n_strict_tol': np.int64(3537), 'n_restored': np.int64(279), 'n_vote_diff_vs_exact': np.int64(12), 'n_vote_diff_vs_unfiltered': np.int64(18), 'n_30_reverted': 12, 'triggering_regrets': [np.float64(0.003492298429843388), np.float64(0.0020374050876214578)]}
+Reference incumbents, strict moves and destinations
+      p         law  n  with_strict  all_moves  selected_2oo3  selected_2oo4
+0.00100   quadratic 27           20         94             19              1
+0.00100 exponential 26           19         74             16              3
+0.00010   quadratic 27           23        117             23              0
+0.00010 exponential 26           21         84             19              2
+0.00001   quadratic  9            4         14              0              4
+0.00001 exponential  4            2          4              0              2
+Incumbents {'strict': 92, 'unstable': 15, 'lost': 3, 'changed': 12, 'vote': 10}
+DOQ {'strict': 0, 'unstable': 0, 'lost': 0, 'changed': 0, 'vote': 0}
+ODQ {'strict': 3774, 'unstable': 654, 'lost': 516, 'changed': 138, 'vote': 30}
+Gain thresholds by law and for matched pairs (denominator 2187)
+ case  target  minimum_gain  any_quadratic  any_exponential  both_have_option  same_selected_clears_margin  same_vote_before_participation
+    3   0.001  1.000000e-12           1800             1458              1098                         1098                            1872
+    3   0.001  1.000000e-03           1800              972               612                          612                            1872
+    3   0.001  5.000000e-03           1800              810               513                          513                            1872
+    3   0.001  1.000000e-02            650              126                55                           55                            1872
+   any_quadratic  any_exponential  same_selected_clears_margin
+0         0.8230           0.6667                       0.5021
+2         0.8230           0.4444                       0.2798
+4         0.8230           0.3704                       0.2346
+5         0.2972           0.0576                       0.0251
+Worked reference comparison
+      plan vote  development  operations  qualification     peak      pfd  dominators  equilibrium
+5-86-181-0 3oo4     0.322057    0.059799       0.385319 0.385319 0.000884         121         True
+4-48-181-0 2oo4     0.301396    0.057539       0.333445 0.333445 0.000714           0        False
+4-78-181-0 2oo4     0.289624    0.059592       0.337909 0.337909 0.000586          21         True
+2-86-181-0 2oo3     0.282057    0.046933       0.335319 0.335319 0.000646           0         True
+Grid example and tolerance comparisons
+{'epsilon': 0.005, 'n_strict_tol': 3537, 'n_restored': 279, 'n_vote_diff_vs_exact': 12, 'n_vote_diff_vs_unfiltered': 18, 'n_30_reverted': 12, 'triggering_regrets': [0.003492298429843388, 0.0020374050876214578], 'restored': [{'law': 'quadratic', 'p': 0.0001, 'count': 279}], 'lost': [{'law': 'exponential', 'p': 0.001, 'count': 162}, {'law': 'quadratic', 'p': 0.0001, 'count': 279}, {'law': 'quadratic', 'p': 0.001, 'count': 75}], 'reference_restored_at_1e4': 0}
+Counter({(): 12, (('D', '4-78-181-0', 0.01547648),): 12, (('D', '4-78-181-0', 0.01160736),): 6})
+{'setting': 86, 'parameters': [0.75, 0.75, 1.0, 0.8, 0.8, 1.0, 1.2], 'source': '4-82-277-1', 'raw': '4-48-181-0', 'stable': '2-86-181-1', 'relaxed': '4-48-181-0', 'reverted': True, 'actions': [{'player': 'D', 'to': '4-78-181-0', 'regret': 0.003492298429843388, 'D': [1e-05, 0.6, 1.0, 0.0]}, {'player': 'O', 'to': '4-48-181-0', 'regret': 0.0, 'D': [3e-06, 0.3, 0.0, 0.0]}, {'player': 'Q', 'to': '4-48-181-1', 'regret': 0.0020374050876214578, 'D': [3e-06, 0.3, 0.0, 0.0]}]}
+RAMS pass keys 30624 matched decisions 61248 max difference for full records 1.1294303369608315e-12
+76 improving proposals
+4-82-277-1 [0.41531582 0.07286076 0.34755439] 0.4153158170405883
+4-48-181-0 [0.35708916 0.072719   0.33344466] 0.35708916218759884
+2-86-181-1 [0.39904686 0.0599104  0.32390168] 0.39904685559716935
+4-78-181-0 [0.35359686 0.07545562 0.33790911] 0.35359686375775545
+4-48-181-1 [0.40153361 0.07316344 0.33140725] 0.4015336066320433
+Development-first blockers {'DOQ': 10876, 'Q': 451, 'DQ': 1663, 'D': 132}
+Complete check records in r13_checks
